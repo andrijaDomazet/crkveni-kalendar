@@ -46,7 +46,7 @@
       // isMobile/inViewport is resolved client-side) so its appearance
       // doesn't push the rest of the page down and cause layout shift.
       .home__calendar-slot {
-        min-height: 1150px;
+        // min-height: 1150px;
       }
       // Same reasoning as .home__calendar-slot above, for the other
       // lazy-loaded (code-split) sections on this page.
@@ -131,7 +131,7 @@
 }
 @media screen and (min-width: 768px) {
   .home .home__wrapper .home__wrapper-center .home__calendar-slot {
-    min-height: 950px;
+    // min-height: 950px;
   }
   .home .home__wrapper .home__wrapper-center .home__calendarLinks-slot {
     min-height: 160px;
