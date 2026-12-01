@@ -1,28 +1,18 @@
-
+import { notFound } from "next/navigation";
 import SinglePost2 from "../../../../src/containters/SinglePost/SinglePost2";
 import molitve from "../../../../src/molitve.json";
-
-function urlTitle2(title) {
-  const cyrilic = ["č", "ć", "ž", "š", "đ", ",", ":", "-", "?", "!", "."];
-  const replArray = ["c", "c", "z", "s", "dj", "", "", "", "", "", ""];
-  return title
-    .toLowerCase()
-    .split("")
-    .map((x) => (cyrilic.indexOf(x) === -1 ? x : replArray[cyrilic.indexOf(x)]))
-    .join("")
-    .split(" ")
-    .join("-")
-    .replace(/--/gi, "-");
-}
+import { urlTitle2 } from "../../../../src/shared/utility";
 
 export function generateStaticParams() {
   return molitve.map((item) => ({ test: urlTitle2(item.title) }));
 }
 
-export function generateMetadata({ params }) {
-  const { test } = params;
+export async function generateMetadata({ params }) {
+  const { test } = await params;
   const prayer = molitve.find((item) => urlTitle2(item.title) === test);
-  if (!prayer) return { title: "Molitvenik | crkveni-kalendar.net" };
+  if (!prayer) {
+    return { title: "Stranica nije pronađena | crkveni-kalendar.net" };
+  }
   const title = prayer.title_2 || prayer.title;
   return {
     title,
@@ -39,6 +29,11 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function MolitvaPage() {
+export default async function MolitvaPage({ params }) {
+  const { test } = await params;
+  const prayer = molitve.find((item) => urlTitle2(item.title) === test);
+  if (!prayer) {
+    notFound();
+  }
   return <SinglePost2 />;
 }

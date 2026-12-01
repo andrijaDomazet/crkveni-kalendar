@@ -16,6 +16,14 @@ export function formatMonthDay(monthIndex, day) {
   return `${day}. ${monthSerb[monthIndex]}`;
 }
 
+// Od novembra (2 meseca pred kraj godine) prikazuje narednu godinu, da bi Google
+// na vreme indeksirao naslov/opis za godinu koja dolazi.
+export function getDisplayYear(date = new Date()) {
+  const month = date.getMonth();
+  const year = date.getFullYear();
+  return month >= 10 ? year + 1 : year;
+}
+
 export function urlTitle2(title) {
   const cyrilic = ["č", "ć", "ž", "š", "đ", ",", ":", "-", "?", "!", "."];
   const replArray = ["c", "c", "z", "s", "dj", "", "", "", "", "", ""];

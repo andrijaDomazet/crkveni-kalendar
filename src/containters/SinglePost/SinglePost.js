@@ -17,6 +17,7 @@ import { useCalendarContext } from "../../shared/CalendarProvider.js";
 import { useRouteContext } from "../../shared/RouteProvider.js";
 import { useScriptContext } from "../../shared/ScriptProvider.js";
 import Zadusnice from "../../components/Boxes/Zadusnice/Zadusnice.js";
+import JsonLd from "../../shared/JsonLd.js";
 // import ImenoslovTabela from "../../components/Boxes/Names.js";
 
 const WidgetLazy = lazy(() => import("../../UI/Widget/Widget.js"));
@@ -32,7 +33,7 @@ const MoonWidgetBoxLazy = lazy(
 
 export default function SinglePost() {
   const { yearIndex } = useCalendarContext();
-  const { pathPart, pageSlug } = useRouteContext();
+  const { pathPart, pageSlug, location } = useRouteContext();
   const [isNews, setIsNews] = useState(() => setArticleState());
   const { cyr, cyrHtml } = useScriptContext();
 
@@ -64,8 +65,21 @@ export default function SinglePost() {
     ? formatMonthDay(isNews.holidayDate[0], isNews.holidayDate[1])
     : formatArticleDate(isNews.time2);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: displayTitle,
+    description: isNews.lead,
+    image: isNews.pics?.[0] ? [isNews.pics[0]] : undefined,
+    ...(isNews.published ? { datePublished: isNews.published } : {}),
+    author: { "@type": "Organization", name: "crkveni-kalendar.net" },
+    publisher: { "@type": "Organization", name: "crkveni-kalendar.net" },
+    mainEntityOfPage: `https://crkveni-kalendar.net${location.pathname}`,
+  };
+
   return (
     <div className="singlePost">
+      <JsonLd data={articleJsonLd} />
       <div className="banner-wrapper bilbord">
         {/* <AdManagerSlot slotNumber={"div-gpt-ad-1761641124263-0"} /> */}
         <div id="onBid_billboard"></div>

@@ -8,6 +8,7 @@ import NoMatch from "../NoMatch/NoMatch";
 import molitve from "../../molitve.json";
 import AdManagerSlot from "../../components/AdvModule/AdManagerSlot";
 import { useScriptContext } from "../../shared/ScriptProvider.js";
+import JsonLd from "../../shared/JsonLd.js";
 
 const MolitvaLazy = lazy(() => import("../../components/Molitva/Molitva.js"));
 const setTitle = (postTitle) => {
@@ -35,8 +36,20 @@ export default function SinglePost2() {
     return <NoMatch />;
   }
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: setTitle(newsPost),
+    description: newsPost.lead,
+    image: newsPost.pics?.[0] ? [newsPost.pics[0]] : undefined,
+    author: { "@type": "Organization", name: "crkveni-kalendar.net" },
+    publisher: { "@type": "Organization", name: "crkveni-kalendar.net" },
+    mainEntityOfPage: `https://crkveni-kalendar.net${pathname}`,
+  };
+
   return (
     <div className="singlePost2">
+      <JsonLd data={articleJsonLd} />
       <div className="banner-wrapper bilbord">
         <div id="onBid_billboard"></div>
       </div>

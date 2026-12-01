@@ -1,23 +1,30 @@
+import { notFound } from "next/navigation";
 import SimplePage from "../../../../src/containters/SimplePage/SimplePage";
 import { infoText } from "../../../../src/shared/shared";
 
+const VALID_SLUGS = ["o-nama", "pravila-koriscenja", "politika-privatnosti"];
+
 export function generateStaticParams() {
-  return ["o-nama", "pravila-koriscenja", "politika-privatnosti"].map(
-    (slug) => ({ slug }),
-  );
+  return VALID_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const validSlugs = ["o-nama", "pravila-koriscenja", "politika-privatnosti"];
-  const index = validSlugs.indexOf(slug);
-  const title = index !== -1 ? infoText[index][0] : "Crkveni kalendar";
+  const index = VALID_SLUGS.indexOf(slug);
+  if (index === -1) {
+    return { title: "Stranica nije pronađena | crkveni-kalendar.net" };
+  }
+  const title = infoText[index][0];
   return {
     title: `${title} | crkveni-kalendar.net`,
     alternates: { canonical: `/info/${slug}/` },
   };
 }
 
-export default function InfoPage() {
+export default async function InfoPage({ params }) {
+  const { slug } = await params;
+  if (!VALID_SLUGS.includes(slug)) {
+    notFound();
+  }
   return <SimplePage />;
 }

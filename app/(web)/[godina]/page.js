@@ -1,12 +1,19 @@
+import { notFound } from "next/navigation";
 import KalendarGodina from "../../../src/containters/KalendarGodina/KalendarGodina";
 import { options } from "../../../src/shared/shared";
+import { calendarYears } from "../../../src/components/Calendar/calendar-data/calendar-data";
+
+const VALID_YEARS = calendarYears[0].item_list.map((item) => String(item.title));
 
 export function generateStaticParams() {
-  return ["2024", "2025", "2026", "2027","2028"].map((godina) => ({ godina }));
+  return VALID_YEARS.map((godina) => ({ godina }));
 }
 
 export async function generateMetadata({ params }) {
   const { godina } = await params;
+  if (!VALID_YEARS.includes(godina)) {
+    return { title: "Stranica nije pronađena | crkveni-kalendar.net" };
+  }
   const pics = options[0].social.pics;
   const title = `Crkveni pravoslavni kalendar - ${godina}.`;
   const description = `Crkveni pravoslavni kalendar - ${godina} | Svi praznici, slave i posti u godini na jednom mestu.`;
@@ -25,6 +32,10 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function KalendarGodinaPage() {
+export default async function KalendarGodinaPage({ params }) {
+  const { godina } = await params;
+  if (!VALID_YEARS.includes(godina)) {
+    notFound();
+  }
   return <KalendarGodina />;
 }

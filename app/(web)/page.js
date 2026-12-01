@@ -1,20 +1,24 @@
 
 import Home from "../../src/containters/Home/Home";
 import { options } from "../../src/shared/shared";
+import { getDisplayYear } from "../../src/shared/utility";
 
 export function generateMetadata() {
-  const social = options[0].social;
+  const year = getDisplayYear();
+  const title = `Crkveni kalendar ${year} | Црквени календар ${year}`;
+  const description = `Crkveni pravoslavni kalendar ${year} | Svi praznici, slave i posti u godini na jednom mestu`;
+  const pics = options[0].social.pics;
   return {
-    title: social.title,
-    description: social.lead,
+    title,
+    description,
     alternates: { canonical: "/" },
     openGraph: {
       locale: "sr-RS",
       type: "website",
-      title: social.title,
+      title,
       siteName: "crkveni-kalendar.net",
-      images: [{ url: social.pics, width: 640, height: 480 }],
-      description: social.lead,
+      images: [{ url: pics, width: 640, height: 480 }],
+      description,
     },
   };
 }

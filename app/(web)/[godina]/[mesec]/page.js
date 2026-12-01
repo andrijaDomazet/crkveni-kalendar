@@ -1,25 +1,29 @@
+import { notFound } from "next/navigation";
 import Kalendar from "../../../../src/containters/Kalendar/Kalendar";
 import { options } from "../../../../src/shared/shared";
+import { calendarYears } from "../../../../src/components/Calendar/calendar-data/calendar-data";
+
+const MONTHS = [
+  "januar",
+  "februar",
+  "mart",
+  "april",
+  "maj",
+  "jun",
+  "jul",
+  "avgust",
+  "septembar",
+  "oktobar",
+  "novembar",
+  "decembar",
+];
+
+const VALID_YEARS = calendarYears[0].item_list.map((item) => String(item.title));
 
 export function generateStaticParams() {
-  const months = [
-    "januar",
-    "februar",
-    "mart",
-    "april",
-    "maj",
-    "jun",
-    "jul",
-    "avgust",
-    "septembar",
-    "oktobar",
-    "novembar",
-    "decembar",
-  ];
-  const years = ["2024", "2025", "2026", "2027"];
   const params = [];
-  years.forEach((godina) => {
-    months.forEach((mesec) => {
+  VALID_YEARS.forEach((godina) => {
+    MONTHS.forEach((mesec) => {
       params.push({ godina, mesec });
     });
   });
@@ -28,6 +32,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { godina, mesec } = await params;
+  if (!VALID_YEARS.includes(godina) || !MONTHS.includes(mesec)) {
+    return { title: "Stranica nije pronađena | crkveni-kalendar.net" };
+  }
   const post = options[1].social2;
   const title = `Crkveni pravoslavni kalendar - ${mesec.toUpperCase()} ${godina}`;
   const description = `Crkveni pravoslavni kalendar - ${mesec.toUpperCase()} ${godina}${post.lead} za ${mesec} ${godina}. godine`;
@@ -48,5 +55,8 @@ export async function generateMetadata({ params }) {
 
 export default async function KalendarPage({ params }) {
   const { godina, mesec } = await params; // ✅ await params
+  if (!VALID_YEARS.includes(godina) || !MONTHS.includes(mesec)) {
+    notFound();
+  }
   return <Kalendar godina={godina} mesec={mesec} />;
 }

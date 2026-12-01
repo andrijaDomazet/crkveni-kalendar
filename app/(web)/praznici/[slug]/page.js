@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import SinglePost from "../../../../src/containters/SinglePost/SinglePost";
 import data from "../../../../src/all__news.json";
 import { urlTitle2 } from "../../../../src/shared/utility";
@@ -35,6 +36,10 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function PraznikPage() {
+export default async function PraznikPage({ params }) {
+  const { slug } = await params;
+  if (!findArticle(slug)) {
+    notFound();
+  }
   return <SinglePost />;
 }

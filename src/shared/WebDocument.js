@@ -13,6 +13,15 @@ import {
 } from "./head/SiteHead";
 import { GoogleAnalytics, YandexMetrika } from "./head/AnalyticsScripts";
 import { AdSenseScript, GptScripts } from "./head/AdScripts";
+import JsonLd from "./JsonLd";
+
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Crkveni kalendar",
+  url: "https://crkveni-kalendar.net/",
+  inLanguage: "sr",
+};
 
 export default function WebDocument({ children }) {
   return (
@@ -26,6 +35,7 @@ export default function WebDocument({ children }) {
         <JqueryScript />
         <GptScripts />
         <YandexMetrika />
+        <JsonLd data={WEBSITE_JSON_LD} />
       </head>
       <body suppressHydrationWarning>
         <noscript>You need to enable JavaScript to run this app.</noscript>
