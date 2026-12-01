@@ -12,8 +12,13 @@ export default function TodayBox({ classes = "" }) {
   const { cyr } = useScriptContext();
 
   const todayDetails = currentDate ? getDayMonth(currentDate) : null;
+  const yearMismatch = todayDetails && todayDetails.year !== pageYear;
   const isReady =
     currentDate && todayHoliday && todayDetails.year === pageYear;
+
+  if (yearMismatch) {
+    return null;
+  }
 
   if (!isReady) {
     return (
