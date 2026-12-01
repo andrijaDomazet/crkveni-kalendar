@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useScriptContext } from "../../shared/ScriptProvider";
@@ -12,7 +13,22 @@ export default function AppHeader() {
   const pathname = usePathname();
   const router = useRouter();
 
+  const headerRef = useRef(null);
   const isTabRoot = APP_TABS.some((tab) => tab.href === pathname);
+
+  // Visina zaglavlja (zavisi od velicine slova) za sticky delove ispod njega.
+  useEffect(() => {
+    const header = headerRef.current;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--app-header-h",
+        `${header.offsetHeight}px`,
+      );
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   const goBack = () => {
     if (window.history.length > 1) router.back();
@@ -20,7 +36,7 @@ export default function AppHeader() {
   };
 
   return (
-    <header className="app-header">
+    <header ref={headerRef} className="app-header">
       {isTabRoot ? (
         <CrossIcon className="app-header__cross" />
       ) : (

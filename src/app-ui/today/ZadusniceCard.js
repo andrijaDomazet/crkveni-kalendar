@@ -4,8 +4,9 @@ import { useRouteContext } from "../../shared/RouteProvider";
 import { useScriptContext } from "../../shared/ScriptProvider";
 import { monthSerb } from "../../components/Calendar/calendar-data/calendar-data";
 import { ChevronRightIcon } from "../icons/AppIcons";
-import { WEEKDAYS, dayWord, daysBetween } from "../lib/dates";
+import { WEEKDAYS, daysBetween } from "../lib/dates";
 import { getUpcomingZadusnice } from "../lib/zadusnice";
+import CountDown from "./CountDown";
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 const shortDate = (date) => `${date.getDate()}. ${monthSerb[date.getMonth()]}`;
@@ -35,17 +36,7 @@ export default function ZadusniceCard() {
           <strong>{cyr(`${capitalize(next.name)} zadušnice`)}</strong>
           <small>{cyr(fullDate)}</small>
         </div>
-        <div className="app-zad__count">
-          {days === 0 ? (
-            <b>{cyr("Danas")}</b>
-          ) : (
-            <>
-              <small>{cyr("za")}</small>
-              <b>{days}</b>
-              <small>{cyr(dayWord(days))}</small>
-            </>
-          )}
-        </div>
+        <CountDown prefix="za" days={days} />
       </div>
 
       <ul className="app-zad__later">

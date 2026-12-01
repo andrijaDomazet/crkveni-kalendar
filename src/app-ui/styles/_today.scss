@@ -160,24 +160,6 @@
   }
 }
 
-.app-fast__count {
-  font-family: var(--app-font-display);
-  font-weight: 700;
-  font-size: 1.4rem;
-  line-height: 1;
-  text-align: right;
-  color: var(--app-strong);
-
-  small {
-    display: block;
-    margin-top: 3px;
-    font-family: var(--app-font-ui);
-    font-weight: 500;
-    font-size: 0.7rem;
-    color: var(--app-muted);
-  }
-}
-
 .app-week__head {
   display: flex;
   justify-content: space-between;

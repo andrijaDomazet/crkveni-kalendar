@@ -5,15 +5,15 @@ import { useScriptContext } from "../../shared/ScriptProvider";
 import {
   BookIcon,
   CalendarIcon,
-  CandleIcon,
   HomeIcon,
+  KolacIcon,
   MoreIcon,
 } from "../icons/AppIcons";
 
 export const APP_TABS = [
   { href: "/app/", label: "Danas", Icon: HomeIcon, exact: true },
   { href: "/app/kalendar/", label: "Kalendar", Icon: CalendarIcon },
-  { href: "/app/slave/", label: "Slave", Icon: CandleIcon },
+  { href: "/app/slave/", label: "Slave", Icon: KolacIcon },
   { href: "/app/molitve/", label: "Molitve", Icon: BookIcon },
   { href: "/app/vise/", label: "Više", Icon: MoreIcon },
 ];

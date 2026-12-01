@@ -4,7 +4,12 @@ import { useSearchParams } from "next/navigation";
 import { useRouteContext } from "../../shared/RouteProvider";
 import { useScriptContext } from "../../shared/ScriptProvider";
 import { monthSerb } from "../../components/Calendar/calendar-data/calendar-data";
-import { ChevronLeftIcon, ChevronRightIcon } from "../icons/AppIcons";
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "../icons/AppIcons";
+import MonthPicker from "./MonthPicker";
 import WithMonthData from "../lib/WithMonthData";
 import { CALENDAR_YEARS } from "../lib/content";
 import MonthList from "./MonthList";
@@ -36,6 +41,7 @@ export default function KalendarScreen() {
   const { currentDate } = useRouteContext();
   const { cyr } = useScriptContext();
   const [view, setView] = useState(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const queryKey = params.toString();
   useEffect(() => {
@@ -53,44 +59,52 @@ export default function KalendarScreen() {
   const prev = shift(view, -1);
   const next = shift(view, 1);
 
+  // Novi mesec pocinje od vrha (u tekucem mesecu lista sama skroluje na danas).
+  const goTo = (target) => {
+    setPickerOpen(false);
+    window.scrollTo(0, 0);
+    setView(target);
+  };
+
   return (
     <div className="app-screen">
-      <div className="app-month-nav">
-        <button
-          type="button"
-          className="app-month-nav__btn"
-          aria-label={cyr("Prethodni mesec")}
-          disabled={!inRange(prev)}
-          onClick={() => setView(prev)}
-        >
-          <ChevronLeftIcon />
-        </button>
-        <div className="app-month-nav__title">
-          <h1>{cyr(monthSerb[view.month])}</h1>
-          <select
-            id="app-year-select"
-            aria-label={cyr("Godina")}
-            value={view.year}
-            onChange={(e) =>
-              setView({ month: view.month, year: Number(e.target.value) })
-            }
+      <div className="app-month-sticky">
+        <div className="app-month-nav">
+          <button
+            type="button"
+            className="app-month-nav__btn"
+            aria-label={cyr("Prethodni mesec")}
+            disabled={!inRange(prev)}
+            onClick={() => goTo(prev)}
           >
-            {CALENDAR_YEARS.map((year) => (
-              <option key={year} value={year}>
-                {year}.
-              </option>
-            ))}
-          </select>
+            <ChevronLeftIcon />
+          </button>
+          <button
+            type="button"
+            className="app-month-nav__title"
+            aria-expanded={pickerOpen}
+            aria-label={cyr("Izaberi mesec i godinu")}
+            onClick={() => setPickerOpen((open) => !open)}
+          >
+            <span className="app-month-nav__month">
+              {cyr(monthSerb[view.month])}
+              <ChevronDownIcon className="app-icon app-icon--sm" />
+            </span>
+            <span className="app-month-nav__year">{view.year}.</span>
+          </button>
+          <button
+            type="button"
+            className="app-month-nav__btn"
+            aria-label={cyr("Sledeći mesec")}
+            disabled={!inRange(next)}
+            onClick={() => goTo(next)}
+          >
+            <ChevronRightIcon />
+          </button>
         </div>
-        <button
-          type="button"
-          className="app-month-nav__btn"
-          aria-label={cyr("Sledeći mesec")}
-          disabled={!inRange(next)}
-          onClick={() => setView(next)}
-        >
-          <ChevronRightIcon />
-        </button>
+        {pickerOpen && (
+          <MonthPicker view={view} today={currentDate} onSelect={goTo} />
+        )}
       </div>
 
       <WithMonthData key={`${view.year}-${view.month}`} year={view.year} month={view.month}>

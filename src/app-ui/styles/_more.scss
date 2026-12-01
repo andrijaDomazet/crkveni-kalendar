@@ -1,0 +1,104 @@
+// Strana "Vise": plocice sa sadrzajem, red za podesavanja i linkovi na dnu.
+
+// Ekran popunjava prostor izmedju zaglavlja i donje navigacije, da bi
+// podesavanja i linkovi stajali na dnu. Duzi sadrzaj se normalno skroluje.
+.app-more {
+  min-height: calc(
+    100dvh - var(--app-header-h, 54px) - var(--app-tabs-h) -
+      var(--app-sticky-h, 0px) - env(safe-area-inset-bottom, 0px) - 12px
+  );
+}
+
+.app-more__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.app-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.app-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 92px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  .app-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--app-strong);
+  }
+}
+
+.app-tile--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 60px;
+}
+
+.app-setting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--app-tint);
+
+  > .app-icon:first-child {
+    color: var(--app-strong);
+  }
+}
+
+.app-setting__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  small {
+    font-size: 0.8rem;
+    color: var(--app-muted);
+  }
+}
+
+.app-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  padding-top: 8px;
+
+  a {
+    padding: 10px 2px;
+    font-size: 0.82rem;
+    color: var(--app-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.app-tile,
+.app-setting {
+  -webkit-user-select: none;
+  user-select: none;
+
+  &:active {
+    background: var(--app-tint);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-active);
+    outline-offset: 2px;
+  }
+}

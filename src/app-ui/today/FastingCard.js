@@ -4,7 +4,8 @@ import { useCalendarContext } from "../../shared/CalendarProvider";
 import { useScriptContext } from "../../shared/ScriptProvider";
 import { BowlIcon } from "../icons/AppIcons";
 import { getFastingInfo } from "../lib/fasting";
-import { MONTHS_GEN, dayWord } from "../lib/dates";
+import { MONTHS_GEN } from "../lib/dates";
+import CountDown from "./CountDown";
 
 const formatDate = (date) => `${date.getDate()}. ${MONTHS_GEN[date.getMonth()]}`;
 
@@ -48,10 +49,11 @@ export default function FastingCard() {
         {text && <p>{cyr(text)}</p>}
       </div>
       {count !== null && (
-        <div className="app-fast__count">
-          {count}
-          <small>{cyr(dayWord(count))}</small>
-        </div>
+        <CountDown
+          prefix={info.state === "period" ? "još" : "za"}
+          days={count}
+          zeroText="Poslednji dan"
+        />
       )}
     </article>
   );
