@@ -1,5 +1,5 @@
 // app/praznici/page.js
-import ArticleBox from "../../../src/components/Boxes/ArticleBox/ArticleBox";
+import PrazniciList from "../../../src/components/Boxes/PraznikCard/PrazniciList";
 import data from "../../../src/all__news.json";
 import "../../../src/stylesModules/praznici.scss";
 import Zadusnice from "../../../src/components/Boxes/Zadusnice/Zadusnice";
@@ -42,11 +42,7 @@ export default function PraznicPage() {
             običaja.
           </p>
 
-          <div className="praznikBoxes">
-            {praznici.map((item, index) => (
-              <ArticleBox key={index} n={item} classes="praznikBox" />
-            ))}
-          </div>
+          <PrazniciList items={praznici} />
         </main>
         <div className="mainContent-right">
           <Zadusnice />
