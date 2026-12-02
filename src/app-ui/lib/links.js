@@ -2,7 +2,9 @@
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 
-const SITE_ORIGIN = "https://crkveni-kalendar.net";
+import { SITE_ORIGIN } from "../../shared/site";
+
+export { SITE_ORIGIN };
 
 const STATIC_ROUTES = {
   "/slave/": "/app/slave/",

@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { useScriptContext } from "../../shared/ScriptProvider";
 import { useInternalLinks } from "../lib/links";
 import { cyrHtmlSafe } from "../lib/safeHtml";
+import { IMAGE_WIDTH, sizedImage } from "../lib/images";
 import ZadusniceList from "./dynamic/ZadusniceList";
 import MoonPhasesList from "./dynamic/MoonPhasesList";
 
@@ -31,7 +32,12 @@ export default function ArticleBody({ body = [], afterFirst = null }) {
             )}
             {item.imgSrc && (
               <figure className="app-prose__fig">
-                <img src={item.imgSrc[0]} alt="" loading="lazy" decoding="async" />
+                <img
+                  src={sizedImage(item.imgSrc[0], IMAGE_WIDTH.full)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption
                   dangerouslySetInnerHTML={{
                     __html: `${cyr("Foto:")} ${cyrHtml(item.imgSrc[1] ?? "")}`,

@@ -8,7 +8,7 @@ export default function PraznikRow({ item }) {
   const { cyr } = useScriptContext();
   return (
     <Link href={item.href} className="app-card app-story app-story--row">
-      <PraznikImage src={item.image} />
+      <PraznikImage src={item.image} size="thumb" />
       <div className="app-story__text">
         <span className="app-story__when">
           {cyr(`${item.date} · ${item.when.toLowerCase()}`)}

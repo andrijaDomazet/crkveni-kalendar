@@ -5,11 +5,19 @@ import AppAd from "../ads/AppAd";
 import { AD_ARTICLE_END, AD_IN_TEXT } from "../ads/slots";
 import ArticleBody from "./ArticleBody";
 import { displayTitle } from "../lib/content";
+import { IMAGE_WIDTH, sizedImage } from "../lib/images";
+import ShareButton from "../share/ShareButton";
 
 // Prikaz jednog clanka (ili molitve): naslov, uvod, telo, dodatni sadrzaj ispod.
 // Hero slika je samo za praznike; na ostalim stranicama je SEO slika koja app-u ne treba.
 // Prva reklama ide posle prvog pasusa, druga na kraju clanka.
-export default function ArticleScreen({ article, showHero = false, children }) {
+// getSharePayload(article, cyr): ako je zadat, ispod uvoda se prikazuje dugme "Podeli".
+export default function ArticleScreen({
+  article,
+  showHero = false,
+  getSharePayload = null,
+  children,
+}) {
   const { cyr } = useScriptContext();
 
   if (!article) {
@@ -32,7 +40,7 @@ export default function ArticleScreen({ article, showHero = false, children }) {
       <article className="app-card app-article">
         {showHero && picUrl && (
           <figure className="app-article__hero">
-            <img src={picUrl} alt="" decoding="async" />
+            <img src={sizedImage(picUrl, IMAGE_WIDTH.full)} alt="" decoding="async" />
             {picSource && (
               <figcaption>
                 {cyr("Foto:")} {picSource}
@@ -44,6 +52,9 @@ export default function ArticleScreen({ article, showHero = false, children }) {
           {date && <span className="app-article__date">{cyr(date)}</span>}
           <h1>{cyr(displayTitle(article))}</h1>
           {article.lead && <p className="app-article__lead">{cyr(article.lead)}</p>}
+          {getSharePayload && (
+            <ShareButton getPayload={() => getSharePayload(article, cyr)} />
+          )}
         </div>
         <ArticleBody
           body={article.body}

@@ -47,7 +47,6 @@ export async function generateMetadata({ params }) {
       type: "article",
       title,
       siteName: "crkveni-kalendar.net",
-      images: [{ url: post.pics, width: 640, height: 480 }],
       description,
     },
   };

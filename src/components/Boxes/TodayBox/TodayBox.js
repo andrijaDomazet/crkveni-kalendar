@@ -5,6 +5,8 @@ import { monthSerb } from "../../Calendar/calendar-data/calendar-data";
 import { useRouteContext } from "../../../shared/RouteProvider";
 import { useCalendarContext } from "../../../shared/CalendarProvider";
 import { useScriptContext } from "../../../shared/ScriptProvider";
+import { todaySharePayload } from "../../../shared/share/payloads";
+import WebShare from "../../Share/WebShare";
 
 export default function TodayBox({ classes = "" }) {
   const { currentDate, pageYear } = useRouteContext();
@@ -59,7 +61,9 @@ export default function TodayBox({ classes = "" }) {
       </div>
     );
   }
-  // console.log("Today holiday", todayHoliday.title);
+  const mainTitle = Array.isArray(todayHoliday.title)
+    ? todayHoliday.title[0]
+    : todayHoliday?.title;
 
   return (
     <div className={`today__box ${classes}`}>
@@ -96,13 +100,7 @@ export default function TodayBox({ classes = "" }) {
             </svg>
             <div className="line right"></div>
           </div>
-          <h2 className="today-title">
-            {cyr(
-              Array.isArray(todayHoliday.title)
-                ? todayHoliday.title[0]
-                : todayHoliday?.title,
-            )}
-          </h2>
+          <h2 className="today-title">{cyr(mainTitle)}</h2>
           {todayHoliday.post && (
             <div className="today-post">
               <div className="today-post-wrapper">
@@ -111,6 +109,10 @@ export default function TodayBox({ classes = "" }) {
               </div>
             </div>
           )}
+          <WebShare
+            className="today-share"
+            payload={todaySharePayload(currentDate, mainTitle, cyr)}
+          />
         </div>
       </div>
     </div>

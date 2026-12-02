@@ -23,7 +23,6 @@ export async function generateMetadata({ params }) {
       type: "article",
       title,
       siteName: "crkveni-kalendar.net",
-      images: [{ url: prayer.pics?.[0], width: 640, height: 480 }],
       description: `${title}, tekst molitve: ${prayer.lead}`,
     },
   };

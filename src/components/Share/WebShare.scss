@@ -1,0 +1,96 @@
+// Dugme "Podeli" na sajtu, u bojama sajta.
+.web-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.web-share__native {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 1.5px solid #732639;
+  border-radius: 999px;
+  background: #fffcf7;
+  color: #732639;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:active {
+    background: #f1e6d3;
+  }
+}
+
+.web-share__icons {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.web-share__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #732639;
+}
+
+.web-share__icon {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid #732639;
+  border-radius: 50%;
+  background: #fffcf7;
+  color: #732639;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: #732639;
+    color: #fbf3e6;
+  }
+}
+
+.web-share__copied {
+  font-size: 0.85rem;
+  color: #6b5a5e;
+}
+
+// Polozaj na pojedinim mestima.
+.today-share,
+.dan-card__share {
+  justify-content: center;
+  margin-top: 16px;
+
+  .web-share__icons {
+    justify-content: center;
+  }
+}
+
+.dan-card__share {
+  margin-top: 24px;
+}
+
+.mainContent-share {
+  margin: 14px 0 4px;
+}
+
+// Racunar (mis): red ikonica umesto jednog dugmeta.
+@media (hover: hover) and (pointer: fine) {
+  .web-share__native {
+    display: none;
+  }
+
+  .web-share__icons {
+    display: flex;
+  }
+}

@@ -129,6 +129,18 @@ export const GearIcon = make(
   </>,
 );
 
+// Android simbol za deljenje: tri povezana kruzica.
+export const ShareIcon = make(
+  <>
+    <circle cx="17.5" cy="5.5" r="2.5" />
+    <circle cx="6.5" cy="12" r="2.5" />
+    <circle cx="17.5" cy="18.5" r="2.5" />
+    <path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9" />
+  </>,
+);
+
+export const CheckIcon = make(<path d="m5 12.5 4.5 4.5L19 7.5" />);
+
 export const SearchIcon = make(
   <>
     <circle cx="11" cy="11" r="7" />

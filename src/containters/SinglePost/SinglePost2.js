@@ -9,6 +9,8 @@ import molitve from "../../molitve.json";
 import AdManagerSlot from "../../components/AdvModule/AdManagerSlot";
 import { useScriptContext } from "../../shared/ScriptProvider.js";
 import JsonLd from "../../shared/JsonLd.js";
+import WebShare from "../../components/Share/WebShare";
+import { pageSharePayload } from "../../shared/share/payloads";
 
 const MolitvaLazy = lazy(() => import("../../components/Molitva/Molitva.js"));
 const setTitle = (postTitle) => {
@@ -57,6 +59,10 @@ export default function SinglePost2() {
         <main className="mainContent">
           <article className="mainContent-wrapper">
             <h1 className="mainContent-title">{cyr(`${setTitle(newsPost)}`)}</h1>
+            <WebShare
+              className="mainContent-share"
+              payload={pageSharePayload(setTitle(newsPost), pathname, cyr)}
+            />
             <div className="mainContent-img">
               <img src={`${newsPost.pics[0]}`} alt="" />
               <div className="mainContent-img_source">

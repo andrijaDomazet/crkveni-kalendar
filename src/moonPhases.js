@@ -60,4 +60,67 @@ export const moonPhases = [
   { type: "prva", date: "2026-12-17T06:43:00+01:00" },
   { type: "pun", date: "2026-12-24T02:28:00+01:00" },
   { type: "poslednja", date: "2026-12-30T19:59:00+01:00" },
+
+  // 2027: izracunato po Meeus-u (Astronomical Algorithms, pogl. 49), beogradsko vreme.
+  // Ista formula se poklapa sa podacima za 2026. u okviru 1 minuta.
+  { type: "mlad", date: "2027-01-07T21:24:00+01:00" },
+  { type: "prva", date: "2027-01-15T21:35:00+01:00" },
+  { type: "pun", date: "2027-01-22T13:17:00+01:00" },
+  { type: "poslednja", date: "2027-01-29T11:56:00+01:00" },
+
+  { type: "mlad", date: "2027-02-06T16:56:00+01:00" },
+  { type: "prva", date: "2027-02-14T08:59:00+01:00" },
+  { type: "pun", date: "2027-02-21T00:24:00+01:00" },
+  { type: "poslednja", date: "2027-02-28T06:17:00+01:00" },
+
+  { type: "mlad", date: "2027-03-08T10:30:00+01:00" },
+  { type: "prva", date: "2027-03-15T17:25:00+01:00" },
+  { type: "pun", date: "2027-03-22T11:44:00+01:00" },
+  { type: "poslednja", date: "2027-03-30T02:54:00+02:00" },
+
+  { type: "mlad", date: "2027-04-07T01:51:00+02:00" },
+  { type: "prva", date: "2027-04-14T00:57:00+02:00" },
+  { type: "pun", date: "2027-04-21T00:27:00+02:00" },
+  { type: "poslednja", date: "2027-04-28T22:18:00+02:00" },
+
+  { type: "mlad", date: "2027-05-06T12:59:00+02:00" },
+  { type: "prva", date: "2027-05-13T06:44:00+02:00" },
+  { type: "pun", date: "2027-05-20T12:59:00+02:00" },
+  { type: "poslednja", date: "2027-05-28T15:58:00+02:00" },
+
+  { type: "mlad", date: "2027-06-04T21:40:00+02:00" },
+  { type: "prva", date: "2027-06-11T12:56:00+02:00" },
+  { type: "pun", date: "2027-06-19T02:44:00+02:00" },
+  { type: "poslednja", date: "2027-06-27T06:54:00+02:00" },
+
+  { type: "mlad", date: "2027-07-04T05:02:00+02:00" },
+  { type: "prva", date: "2027-07-10T20:39:00+02:00" },
+  { type: "pun", date: "2027-07-18T17:45:00+02:00" },
+  { type: "poslednja", date: "2027-07-26T18:55:00+02:00" },
+
+  { type: "mlad", date: "2027-08-02T12:05:00+02:00" },
+  { type: "prva", date: "2027-08-09T06:54:00+02:00" },
+  { type: "pun", date: "2027-08-17T09:29:00+02:00" },
+  { type: "poslednja", date: "2027-08-25T04:27:00+02:00" },
+  { type: "mlad", date: "2027-08-31T19:41:00+02:00" },
+
+  { type: "prva", date: "2027-09-07T20:31:00+02:00" },
+  { type: "pun", date: "2027-09-16T01:04:00+02:00" },
+  { type: "poslednja", date: "2027-09-23T12:21:00+02:00" },
+  { type: "mlad", date: "2027-09-30T04:36:00+02:00" },
+
+  { type: "prva", date: "2027-10-07T13:47:00+02:00" },
+  { type: "pun", date: "2027-10-15T15:47:00+02:00" },
+  { type: "poslednja", date: "2027-10-22T19:29:00+02:00" },
+  { type: "mlad", date: "2027-10-29T15:37:00+02:00" },
+
+  { type: "prva", date: "2027-11-06T09:00:00+01:00" },
+  { type: "pun", date: "2027-11-14T04:26:00+01:00" },
+  { type: "poslednja", date: "2027-11-21T01:48:00+01:00" },
+  { type: "mlad", date: "2027-11-28T04:24:00+01:00" },
+
+  { type: "prva", date: "2027-12-06T06:22:00+01:00" },
+  { type: "pun", date: "2027-12-13T17:09:00+01:00" },
+  { type: "poslednja", date: "2027-12-20T10:11:00+01:00" },
+  { type: "mlad", date: "2027-12-27T21:12:00+01:00" },
 ];

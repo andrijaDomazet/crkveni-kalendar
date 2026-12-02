@@ -1,0 +1,119 @@
+// Stranica jednog dana (/dan/2026-11-21/), u bojama kartice za deljenje.
+.dan {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+
+.dan-card {
+  width: 100%;
+  max-width: 640px;
+  background: #fffcf7;
+  border: 1px solid #e8ddd0;
+  border-top: 10px solid #732639;
+  border-radius: 14px;
+  padding: 40px 24px 36px;
+  text-align: center;
+  color: #2a1d20;
+}
+
+.dan-card__kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #732639;
+}
+
+.dan-card__old {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #6b5a5e;
+}
+
+.dan-card__title {
+  margin: 18px 0 12px;
+  font-family: "Noto Serif", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: #2a1d20;
+
+  &.is-red {
+    color: #d62424;
+  }
+}
+
+.dan-card__small {
+  margin: 0 auto;
+  max-width: 480px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #6b5a5e;
+}
+
+.dan-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.dan-badge {
+  padding: 4px 12px;
+  border: 1.5px solid #c9b8a8;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b5a5e;
+}
+
+.dan-badge--slava {
+  background: #732639;
+  border-color: #732639;
+  color: #fbf3e6;
+}
+
+.dan-badge--red {
+  border-color: #d62424;
+  color: #d62424;
+}
+
+.dan-card__extra {
+  margin-top: 14px;
+  font-weight: 700;
+  color: #732639;
+}
+
+.dan-card__others {
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid #e8ddd0;
+  color: #6b5a5e;
+  line-height: 1.5;
+}
+
+.dan-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 36px;
+}
+
+.dan-btn {
+  padding: 10px 18px;
+  border: 1.5px solid #732639;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #732639;
+  text-decoration: none;
+}
+
+.dan-btn--primary {
+  background: #732639;
+  color: #fbf3e6;
+}

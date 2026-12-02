@@ -301,3 +301,22 @@
 .app-month {
   padding: 6px 8px;
 }
+
+// Kalendar meseca: svaka sedmica (pon-ned) je svoja kartica.
+.app-month-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+// Nedelja: podebljan dan u nedelji i naziv.
+.app-week__row.is-sunday:not(.is-red) {
+  .app-week__date span {
+    font-weight: 700;
+    color: var(--app-strong);
+  }
+
+  .app-week__main {
+    font-weight: 600;
+  }
+}

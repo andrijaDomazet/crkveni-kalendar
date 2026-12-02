@@ -18,6 +18,11 @@ import { useRouteContext } from "../../shared/RouteProvider.js";
 import { useScriptContext } from "../../shared/ScriptProvider.js";
 import Zadusnice from "../../components/Boxes/Zadusnice/Zadusnice.js";
 import JsonLd from "../../shared/JsonLd.js";
+import WebShare from "../../components/Share/WebShare";
+import {
+  pageSharePayload,
+  praznikSharePayload,
+} from "../../shared/share/payloads";
 // import ImenoslovTabela from "../../components/Boxes/Names.js";
 
 const WidgetLazy = lazy(() => import("../../UI/Widget/Widget.js"));
@@ -111,6 +116,14 @@ export default function SinglePost() {
               )}
               <h1 className="mainContent-title">{cyr(`${displayTitle}`)}</h1>
               <p className="mainContent-hero-lead">{cyr(`${isNews.lead}`)}</p>
+              <WebShare
+                className="mainContent-share"
+                payload={
+                  isNews.type === "praznik"
+                    ? praznikSharePayload(isNews, pageSlug, cyr)
+                    : pageSharePayload(displayTitle, location.pathname, cyr)
+                }
+              />
             </div>
           </div>
 

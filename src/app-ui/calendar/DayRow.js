@@ -1,36 +1,11 @@
 "use client";
 import { Fragment } from "react";
 import { useScriptContext } from "../../shared/ScriptProvider";
-import {
-  blackDays,
-  easterDays,
-  redDaysId,
-} from "../../components/Calendar/calendar-data/calendar-data";
+import { isBlackDay, isRedLetter } from "../../shared/calendarEngine";
 import { getMoonPhaseForDate } from "../../shared/moonPhaseLookup";
 import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
 import { WEEKDAYS_SHORT, splitTitles } from "../lib/dates";
 import SlavaBadge from "./SlavaBadge";
-
-const THURSDAY = 4;
-const SATURDAY = 6;
-
-const normalize = (text) => text.replace(/\s+/g, " ").trim();
-const isBlackDay = (title) =>
-  blackDays.some((day) => normalize(day) === normalize(title));
-
-// Crveno slovo, isto kao na webu: praznici iz liste crvenih dana i dani Strasne nedelje
-// (osim Velikog cetvrtka i Velike subote), kao i Cveti.
-function isRedLetter(item, date) {
-  if (!item) return false;
-  const weekday = date.getDay();
-  return (
-    redDaysId.includes(item.id) ||
-    (easterDays.includes(item.title) &&
-      weekday !== THURSDAY &&
-      weekday !== SATURDAY) ||
-    item.mainClass === "mainRedStrong"
-  );
-}
 
 const extraClass = (item) =>
   item.strongClass === "redStrong"
@@ -40,15 +15,23 @@ const extraClass = (item) =>
       : "";
 
 // Jedan dan u listi: datum, praznik(i), oznaka posta i faza Meseca.
-export default function DayRow({ date, item, isToday = false, isFocus = false }) {
+// markSunday: nedelja dobija blagu pozadinu (koristi se u kalendaru meseca).
+export default function DayRow({
+  date,
+  item,
+  isToday = false,
+  isFocus = false,
+  markSunday = false,
+}) {
   const { cyr } = useScriptContext();
   const { main, others } = splitTitles(item?.title);
   const moon = getMoonPhaseForDate(date);
   const red = isRedLetter(item, date);
+  const sunday = markSunday && date.getDay() === 0;
 
   return (
     <li
-      className={`app-week__row${isToday ? " is-today" : ""}${red ? " is-red" : ""}${isFocus ? " is-focus" : ""}`}
+      className={`app-week__row${isToday ? " is-today" : ""}${red ? " is-red" : ""}${isFocus ? " is-focus" : ""}${sunday ? " is-sunday" : ""}`}
       data-today={isToday ? "true" : undefined}
       data-focus={isFocus ? "true" : undefined}
     >

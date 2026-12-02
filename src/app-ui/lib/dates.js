@@ -55,6 +55,18 @@ export const julianOf = (date) => addDays(date, -JULIAN_OFFSET_DAYS);
 export const daysBetween = (from, to) =>
   Math.round((toMidnightTs(to) - toMidnightTs(from)) / DAY_MS);
 
+const MONDAY = 1;
+
+// Deli niz dana na sedmice; nova sedmica pocinje ponedeljkom.
+export function splitIntoWeeks(items, getDate) {
+  const weeks = [];
+  items.forEach((item) => {
+    if (weeks.length === 0 || getDate(item).getDay() === MONDAY) weeks.push([]);
+    weeks[weeks.length - 1].push(item);
+  });
+  return weeks;
+}
+
 // Prvi praznik u nizu je glavni, ostali su pomocni.
 export const splitTitles = (title) => {
   const list = (Array.isArray(title) ? title : [title]).filter(Boolean);

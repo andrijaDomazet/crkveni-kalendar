@@ -1,5 +1,6 @@
 "use client";
 import { useScriptContext } from "../../../shared/ScriptProvider";
+import { useRouteContext } from "../../../shared/RouteProvider";
 import { moonPhases } from "../../../moonPhases";
 import { monthSerb } from "../../../components/Calendar/calendar-data/calendar-data";
 import MoonPhaseIcon from "../../../UI/MoonPhaseIcon/MoonPhaseIcon";
@@ -32,11 +33,23 @@ function parts(iso) {
   };
 }
 
+// U aplikaciji prikazujemo od tekuceg meseca nadalje, da se ne skroluje kroz proslost.
+function fromCurrentMonth(phases, currentDate) {
+  if (!currentDate) return phases;
+  const now = parts(currentDate);
+  const start = Number(now.year) * 12 + now.month;
+  return phases.filter((phase) => {
+    const p = parts(phase.date);
+    return Number(p.year) * 12 + p.month >= start;
+  });
+}
+
 export default function MoonPhasesList() {
   const { cyr } = useScriptContext();
+  const { currentDate } = useRouteContext();
 
   const groups = [];
-  moonPhases.forEach((phase) => {
+  fromCurrentMonth(moonPhases, currentDate).forEach((phase) => {
     const p = parts(phase.date);
     const key = `${p.year}-${p.month}`;
     let group = groups.find((g) => g.key === key);

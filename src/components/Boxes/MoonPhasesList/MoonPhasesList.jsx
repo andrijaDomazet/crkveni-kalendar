@@ -44,35 +44,42 @@ function formatPhase(isoString) {
   const minute = get("minute");
 
   return {
+    year,
     monthIndex: month - 1,
     label: `${day}. ${monthNames[month - 1].toLowerCase()} ${year}. ${hour}:${minute}`,
   };
 }
 
+// Grupise po godini i mesecu, redom kako su faze u nizu (vec su hronoloske).
 export default function MoonPhasesList() {
-  const grouped = {};
+  const groups = [];
   moonPhases.forEach((phase) => {
-    const { monthIndex, label } = formatPhase(phase.date);
-    if (!grouped[monthIndex]) grouped[monthIndex] = [];
-    grouped[monthIndex].push({ type: phase.type, label });
+    const { year, monthIndex, label } = formatPhase(phase.date);
+    const key = `${year}-${monthIndex}`;
+    let group = groups.find((g) => g.key === key);
+    if (!group) {
+      group = { key, year, monthIndex, items: [] };
+      groups.push(group);
+    }
+    group.items.push({ type: phase.type, label });
   });
 
   return (
     <div className="moon-phases-list">
-      {Object.keys(grouped)
-        .sort((a, b) => a - b)
-        .map((monthIndex) => (
-          <div key={monthIndex} className="moon-phases-month">
-            <h3>{monthNames[monthIndex]} 2026.</h3>
-            <ul>
-              {grouped[monthIndex].map((item, i) => (
-                <li key={i}>
-                  {typeLabels[item.type]} - {item.label}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+      {groups.map((group) => (
+        <div key={group.key} className="moon-phases-month">
+          <h3>
+            {monthNames[group.monthIndex]} {group.year}.
+          </h3>
+          <ul>
+            {group.items.map((item, i) => (
+              <li key={i}>
+                {typeLabels[item.type]} - {item.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

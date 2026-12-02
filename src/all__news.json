@@ -1008,7 +1008,7 @@
       "Pexels"
     ],
     "title": "Meseceve mene",
-    "title_2": "Mesečeve mene za 2026. godinu",
+    "title_2": "Mesečeve mene za 2026. i 2027. godinu",
     "lead": "Godišnje promene u ponašanju i navikama životinja, uključujući i ljude, a koje su povezane sa ciklusom Meseca nazivaju se mesečne mene.",
     "body": [
       {
@@ -1056,8 +1056,8 @@
         "text": "Mesečeve mene su dugotrajni ciklusi koji traju nekoliko godina, pa čak i vekova. Važni su za razumevanje promena u Zemljinoj klimi i životnoj sredini, kao i za praćenje razvojnih ciklusa biljaka i životinja."
       },
       {
-        "subtitle": "MESEČEVE MENE ZA 2026. GODINU:",
-        "text": "Ovako izgleda satnica sa Beograd, koja važi za Srbiju i ceo naš region u 2026 godini. Tako da ukoliko živite u Srbiji, Bosni, Hrvatskoj, Makedoniji važi upravo ova tabela."
+        "subtitle": "MESEČEVE MENE ZA 2026. I 2027. GODINU:",
+        "text": "Ovako izgleda satnica za Beograd, koja važi za Srbiju i ceo naš region u 2026. i 2027. godini. Tako da ukoliko živite u Srbiji, Bosni, Hrvatskoj, Makedoniji važi upravo ova tabela."
       },
       {
         "component": "MoonPhasesList"

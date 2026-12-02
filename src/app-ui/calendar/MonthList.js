@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useRouteContext } from "../../shared/RouteProvider";
 import { useCalendarContext } from "../../shared/CalendarProvider";
+import { splitIntoWeeks } from "../lib/dates";
 import DayRow from "./DayRow";
 
 const sameDay = (a, b) =>
@@ -9,7 +10,8 @@ const sameDay = (a, b) =>
   a.getMonth() === b.getMonth() &&
   a.getDate() === b.getDate();
 
-// Dani meseca koji je trenutno u CalendarProvider-u (vidi WithMonthData).
+// Dani meseca koji je trenutno u CalendarProvider-u (vidi WithMonthData),
+// podeljeni po sedmicama: svaka sedmica (pon-ned) je svoja kartica.
 // focusDay: dan iz pretrage na koji se skroluje i koji se uokviri (inace danasnji).
 export default function MonthList({ focusDay = null }) {
   const { currentDate } = useRouteContext();
@@ -21,17 +23,27 @@ export default function MonthList({ focusDay = null }) {
     listRef.current?.querySelector(selector)?.scrollIntoView({ block: "center" });
   }, [holidays, focusDay]);
 
+  const weeks = splitIntoWeeks(holidays, (item) => item.date);
+
   return (
-    <ul ref={listRef} className="app-card app-week__rows app-month">
-      {holidays.map((item) => (
-        <DayRow
-          key={item.date.getTime()}
-          date={item.date}
-          item={item}
-          isToday={!!currentDate && sameDay(item.date, currentDate)}
-          isFocus={item.date.getDate() === focusDay}
-        />
+    <div ref={listRef} className="app-month-weeks">
+      {weeks.map((week) => (
+        <ul
+          key={week[0].date.getTime()}
+          className="app-card app-week__rows app-month"
+        >
+          {week.map((item) => (
+            <DayRow
+              key={item.date.getTime()}
+              date={item.date}
+              item={item}
+              isToday={!!currentDate && sameDay(item.date, currentDate)}
+              isFocus={item.date.getDate() === focusDay}
+              markSunday
+            />
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   );
 }

@@ -8,6 +8,8 @@ import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
 import { CrossIcon } from "../icons/AppIcons";
 import SlavaBadge from "../calendar/SlavaBadge";
 import { WEEKDAYS, julianOf, splitTitles } from "../lib/dates";
+import ShareButton from "../share/ShareButton";
+import { todaySharePayload } from "../../shared/share/payloads";
 
 const MOON_LABELS = {
   mlad: "Mlad mesec",
@@ -56,6 +58,8 @@ export default function TodayCard() {
           {cyr(MOON_LABELS[moon])}
         </div>
       )}
+
+      <ShareButton getPayload={() => todaySharePayload(currentDate, main, cyr)} />
     </article>
   );
 }
