@@ -1,3 +1,4 @@
+import { ogImages } from "../../../../src/og/ogMeta";
 import { notFound } from "next/navigation";
 import Kalendar from "../../../../src/containters/Kalendar/Kalendar";
 import { options } from "../../../../src/shared/shared";
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       title,
       siteName: "crkveni-kalendar.net",
+      images: ogImages(`/${godina}/${mesec}/`),
       description,
     },
   };

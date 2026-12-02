@@ -1,3 +1,4 @@
+import { ogImages } from "../../../../src/og/ogMeta";
 import { notFound } from "next/navigation";
 import Dan from "../../../../src/containters/Dan/Dan";
 import { getDayInfo, parseDayParam } from "../../../../src/shared/dayInfo";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       title: `${day.headline.big}, ${day.dayMonth} ${day.year}.`,
       siteName: "crkveni-kalendar.net",
+      images: ogImages(`/dan/${datum}/`),
       description: description || undefined,
     },
   };

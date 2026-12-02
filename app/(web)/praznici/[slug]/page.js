@@ -1,3 +1,4 @@
+import { ogImages } from "../../../../src/og/ogMeta";
 import { notFound } from "next/navigation";
 import SinglePost from "../../../../src/containters/SinglePost/SinglePost";
 import data from "../../../../src/all__news.json";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       title,
       siteName: "crkveni-kalendar.net",
+      images: ogImages(`/praznici/${slug}/`),
       description: article.lead,
     },
   };

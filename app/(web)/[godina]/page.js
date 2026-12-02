@@ -1,3 +1,4 @@
+import { ogImages } from "../../../src/og/ogMeta";
 import { notFound } from "next/navigation";
 import KalendarGodina from "../../../src/containters/KalendarGodina/KalendarGodina";
 import { calendarYears } from "../../../src/components/Calendar/calendar-data/calendar-data";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }) {
       type: "website",
       title,
       siteName: "crkveni-kalendar.net",
+      images: ogImages(`/${godina}/`),
       description,
     },
   };

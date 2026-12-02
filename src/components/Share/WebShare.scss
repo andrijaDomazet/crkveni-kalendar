@@ -80,6 +80,19 @@
   margin-top: 24px;
 }
 
+// Uzak okvir "Danas" na naslovnoj: natpis iznad, sve ikonice u jednom redu.
+.today-share {
+  .web-share__icons {
+    row-gap: 8px;
+  }
+
+  .web-share__label,
+  .web-share__copied {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
 .mainContent-share {
   margin: 14px 0 4px;
 }

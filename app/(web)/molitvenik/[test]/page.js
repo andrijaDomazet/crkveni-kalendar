@@ -1,3 +1,4 @@
+import { ogImages } from "../../../../src/og/ogMeta";
 import { notFound } from "next/navigation";
 import SinglePost2 from "../../../../src/containters/SinglePost/SinglePost2";
 import molitve from "../../../../src/molitve.json";
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       title,
       siteName: "crkveni-kalendar.net",
+      images: ogImages(`/molitvenik/${test}/`),
       description: `${title}, tekst molitve: ${prayer.lead}`,
     },
   };

@@ -1,4 +1,4 @@
-
+import { ogImages } from "../../src/og/ogMeta";
 import Home from "../../src/containters/Home/Home";
 import { getDisplayYear } from "../../src/shared/utility";
 
@@ -15,6 +15,7 @@ export function generateMetadata() {
       type: "website",
       title,
       siteName: "crkveni-kalendar.net",
+      images: ogImages("/"),
       description,
     },
   };

@@ -7,9 +7,8 @@ import { latinToCyrillic } from "../shared/latinToCyrillic";
 import ShareCard, { CARD_SIZE } from "./ShareCard";
 
 export const SITE_HOST = "crkveni-kalendar.net";
-export const OG_ALT = "Crkveni kalendar";
-export { CARD_SIZE };
-export const CARD_CONTENT_TYPE = "image/png";
+// Kartice zavise od datuma (godina na naslovnoj, slava ove godine), pa se cuvaju jedan dan.
+const CACHE_HEADERS = { "Cache-Control": "public, max-age=86400, s-maxage=86400" };
 
 const FONT_DIR = path.join(process.cwd(), "src", "og", "fonts");
 let fontsPromise;
@@ -43,9 +42,6 @@ export async function renderCard({ kicker, title, subtitle, footerPath = "", bad
         red={red}
       />
     ),
-    { ...CARD_SIZE, fonts: await loadFonts() },
+    { ...CARD_SIZE, fonts: await loadFonts(), headers: CACHE_HEADERS },
   );
 }
-
-// Za stranice koje uvek imaju istu karticu (slave, imenoslov...).
-export const staticCard = (card) => () => renderCard(card);
