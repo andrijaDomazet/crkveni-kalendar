@@ -92,6 +92,7 @@ export const nextHolidays = [
   ["26. novembar", "Sveti Jovan Zlatousti", "/praznici/sveti-jovan-zlatousti/"],
   ["27. novembar", "Sveti apostol Filip"],
   ["29. novembar", "Sveti apostol i jevanđelist Matej"],
+  
   [
     "4. decembar",
     "Vavedenje Presvete Bogorodice",

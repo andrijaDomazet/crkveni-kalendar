@@ -788,7 +788,7 @@
     "body": [
       {
         "subtitle": "",
-        "text": "Dobrodošli na Imenoslov, stranicu na kojoj ćete pronaći sve srpske muške i ženske ime. Ovde su sabrana tradicionalna i moderna imena, tako da možete lako pregledati i pronaći ime koje vas zanima."
+        "text": "Dobrodošli na Imenoslov! Ovde možete da pronađete veliki izbor srpskih muških i ženskih imena - od tradicionalnih, koja se prenose generacijama, do modernih i sve popularnijih."
       },
       {
         "subtitle": "",
@@ -898,25 +898,25 @@
     ],
     "title": "Slave",
     "title_2": "Kalendar srpskih slava",
-    "lead": "Krsna slava predstavlja jedinstven običaj srpskog naroda, duboko ukorenjen u tradiciji i veri. Ona nije samo verski praznik, već i simbol porodičnog jedinstva i duhovne povezanosti sa precima.",
+    "lead": "Krsna slava je jedan od najvažnijih običaja u srpskoj tradiciji. To je dan kada porodica proslavlja svog svetitelja zaštitnika, okuplja se i čuva uspomenu na običaje koji se prenose s generacije na generaciju.",
     "body": [
       {
         "subtitle": "",
-        "text": "Pre dolaska hrišćanstva, Srbi su bili mnogobožački narod, poštujući Peruna kao vrhovnog boga, dok su u domovima gajili kult domaćih božanstava. Kada je Sveti Sava uveo hrišćanstvo, umesto starih božanstava, srpske porodice su za zaštitnike preuzele hrišćanske svetitelje, što je dovelo do nastanka krsne slave.",
-        "textQuote": "<h2>Koja je danas slava?</h2><p>Kompletan spisak pravoslavnih slava i svetitelja koji se obeležavaju tokom tekućeg meseca, pronađite u našem pravoslavnom kalendaru - svi datumi i svetitelji nalaze se na ovom <a href=\"https://crkveni-kalendar.net/2026/\">linku</a>.</p>"
+        "text": "Krsna slava se prenosi s kolena na koleno i predstavlja važan deo porodičnog i verskog života. Svaka porodica ima svog svetitelja zaštitnika čiji se dan obeležava uz slavski kolač, žito, sveću i okupljanje porodice i prijatelja.",
+        "textQuote": "<h2>Koja je danas slava?</h2><p>Pogledajte naš <a href=\"https://crkveni-kalendar.net/2026/\">crkveni kalendar</a> i saznajte koji se svetitelji i slave obeležavaju tokom godine.</p>"
       },
       {
         "component": "TodayBox",
         "subtitle": "",
-        "text": "<strong>Krsna slava</strong> je postala jedan od najvažnijih porodičnih praznika, prenošen s kolena na koleno. Svaka porodica slavi svetitelja pod čijim se okriljem nalazi, slično kao što su hrišćanski hramovi posvećeni određenim svecima."
+        "text": "<strong>Krsna slava</strong> je porodični praznik koji se najčešće nasleđuje od oca. Njeno obeležavanje podseća na porodično poreklo, veru i zajedništvo."
       },
       {
         "subtitle": "",
-        "text": "U pojedinim krajevima Srbije, Bosne i Hercegovine i Crne Gore, običaj je da se gosti dočekuju uoči slave. Ova praksa je nastala iz praktičnih i istorijskih razloga - nekada su ljudi dolazili iz udaljenih mesta dan ranije, dok su u teškim vremenima, poput osmanske vladavine i komunističkog režima, Srbi često slavili svoju slavu u tajnosti tokom noći."
+        "text": "U nekim krajevima običaj je da se gosti dočekuju i veče uoči slave, dok se u drugim porodicama slavi samo na glavni dan i narednog jutra. Način proslave razlikuje se od porodice do porodice i od kraja do kraja."
       },
       {
         "subtitle": "",
-        "text": "Danas se krsna slava obeležava tri dana: <strong>navečerje, svečarski dan i pojutarje</strong> (drugi dan slave). Ovaj običaj je jedinstven za srpski narod i zbog svog značaja stavljen je pod zaštitu UNESCO-a 2014. godine, kao deo svetske nematerijalne baštine. (Izvor: <a target=\"_blank\" href=\"https://ich.unesco.org/en/RL/slava-celebration-of-family-saint-patron-s-day-01010\">UNESCO</a>)"
+        "text": "Krsna slava je deo nematerijalnog kulturnog nasleđa Srbije i upisana je na UNESCO-vu listu nematerijalne kulturne baštine čovečanstva 2014. godine. Time je potvrđen njen poseban značaj za srpsku tradiciju i kulturu. (Izvor: <a target=\"_blank\" href=\"https://ich.unesco.org/en/RL/slava-celebration-of-family-saint-patron-s-day-01010\">UNESCO</a>)"
       }
     ],
     "tags": [
@@ -1012,52 +1012,28 @@
     "lead": "Godišnje promene u ponašanju i navikama životinja, uključujući i ljude, a koje su povezane sa ciklusom Meseca nazivaju se mesečne mene.",
     "body": [
       {
-        "subtitle": "",
-        "text": "U toku Mesečevih mena, mnoge životinje pokazuju promjene u ponašanju i navikama. Na primer, vukovi su poznati po tome da u Mesečevim menama podižu glas i laju više nego inače, dok se sa druge strane neke vrste riba skupljaju u većim grupama nego obično, što pak olakšava lov na njih."
+        "subtitle": "Mesečeve mene i ponašanje životinja",
+        "text": "Mesec i njegove faze vekovima su privlačili pažnju ljudi, a često su povezivani i sa ponašanjem životinja. Postoje zapažanja da mesečina može uticati na aktivnost pojedinih noćnih životinja, ali tvrdnje da vukovi češće zavijaju ili da se ribe okupljaju u većem broju tokom određenih faza Meseca nisu univerzalno potvrđene."
       },
       {
-        "subtitle": "Istorija Mesečevih mena i njihov uticaj na astrologiju",
-        "text": "Mesečeve mene su pojavljivanja punog Meseca u toku meseca. Ovaj fenomen se dešava kada Zemlja, Mesec i Sunce budu u istoj ravni, što rezultuje time da se Mesec na nebu pojavljuje kao pun. <strong>Mesečeve mene se pojavljuju u proseku dva puta godišnje</strong>, iako se nekad mogu pojaviti i tri puta u istoj godini."
+        "subtitle": "Mesečeve mene kroz istoriju i astrologiju",
+        "text": "Još od drevnih vremena ljudi su pratili promene na Mesecu i povezivali ih sa prirodom, svakodnevnim životom i različitim običajima. U astrologiji se Mesečevim fazama pripisuje poseban značaj, pa se veruje da mogu biti povezane sa raspoloženjem, emocijama i važnim životnim odlukama. Ipak, takva tumačenja pripadaju astrologiji, a ne naučno potvrđenim činjenicama."
       },
       {
-        "subtitle": "",
-        "text": "Mesečeve mene su dugo fascinirale ljude, i vekovima su bile predmet proučavanja i astroloških interpretacija. U drevnim civilizacijama, Mesečeve mene su se smatrale za znakove sile i moći, i verovalo se da utiču na ljudska raspoloženja i emocije. Takođe, bile su povezane sa različitim religijskim običajima i ritualima."
+        "subtitle": "Da li Mesečeve mene utiču na raspoloženje i san?",
+        "text": "Mnogi ljudi veruju da tokom punog Meseca teže spavaju, osećaju nemir ili imaju promene raspoloženja. Istraživanja su se bavila ovom temom, ali za sada nisu pružila ubedljive dokaze da Mesečeve mene značajno utiču na ponašanje i emocije većine ljudi."
       },
       {
-        "subtitle": "",
-        "text": "U astrologiji, Mesečeve mene se smatraju za važan faktor u utvrđivanju horoskopa. Astrolozi veruju da Mesečeve mene utiču na naše emocije i raspoloženje, tako da nas mogu inspirisati ili obeshrabriti u različitim situacijama. Pored toga, veruje se da Mesečeve mene mogu uticati i na druge događaje u našim životima, poput poslovnih poteza ili emotivnih odluka."
+        "subtitle": "Kako nastaju Mesečeve mene?",
+        "text": "Mesečeve mene nastaju dok Mesec kruži oko Zemlje i menja svoj položaj u odnosu na Sunce. Sunčeva svetlost osvetljava različite delove njegove površine, pa sa Zemlje vidimo različite oblike Meseca. Tako nastaju poznate faze: mlad Mesec, prva četvrt, pun Mesec i poslednja četvrt."
       },
       {
-        "subtitle": "",
-        "text": "Iako se Mesečeve mene još uvek smatraju za važan fenomen, njihovo značenje je postalo više simbolično nego praktično. Ipak, za mnoge ljude, posmatranje Mesečevih mena je još uvek značajan način da se povežu sa prirodom i da se osećaju bliže nebu."
+        "subtitle": "Koliko često se smenjuju Mesečeve mene?",
+        "text": "Jedan ciklus Mesečevih faza traje približno 29,5 dana. Tokom tog perioda smenjuju se sve glavne faze, od mladog do punog Meseca i ponovo do mladog. Zbog toga se pun Mesec uglavnom pojavljuje jednom tokom kalendarskog meseca, mada se ponekad mogu javiti i dva puna Meseca u istom mesecu."
       },
       {
-        "subtitle": "Kako Mesečeve mene utiču na naše emocije i raspoloženje",
-        "text": "Kako Mesečeve mene utiču na naše emocije i raspoloženje Kod ljudi, Mesečeve mene takođe mogu uticati na ponašanje i navike. Neki ljudi tvrde da su u Mesečevim menama više raspoloženi i opušteni, dok drugi kažu da su nervozni i razdražljivi. Takođe, kod ljudi se javljaju poremećaji u snu, kao i tegobe sa vidom u toku Mesečevih mena."
-      },
-      {
-        "subtitle": "",
-        "text": "Iako su Mesečeve mene dugo bile predmet rasprava i spekulacija, istraživanja nisu pokazala jasnu vezu između Meseca i ponašanja životinja i ljudi."
-      },
-      {
-        "subtitle": "Naučno objašnjenje pojave Mesečevih mena",
-        "text": "Mesečeve mene su ciklične promene u položaju i veličini Mesečeve orbite oko Zemlje. One su posledica gravitacionog uticaja Zemlje i Sunca na Mesec."
-      },
-      {
-        "subtitle": "",
-        "text": "Postoje dva glavna tipa Mesečevih mena: aniziklonske mene i sinodne mene. Aniziklonske mene su promene u položaju Mesečeve orbite oko Zemlje i uzrokuju promene u veličini Mesečevih faza (od punog do novog Meseca). Sinodne mene su promene u položaju Meseča u odnosu na Sunce i uzrokuju promene u tome kada su Mesečevi zalasci i izlasci u odnosu na Sunce."
-      },
-      {
-        "subtitle": "",
-        "text": "Oba tipa Mesečevih mena su posledica gravitacionog uticaja Zemlje i Sunca na Mesec. Zemlja i Mesec privlače jedno drugo gravitaciono silom i zbog toga se Mesec kreće oko Zemlje. Međutim, Sunce takođe ima gravitacioni uticaj na Mesec, što dovodi do promena u položaju Mesečeve orbite. Kada se Mesec nalazi bliže Zemlji, gravitaciona sila Zemlje na njega je jača i usporava ga, što dovodi do produženja perioda oko kojeg se Mesec kreće. Kada se Mesec nalazi dalje od Zemlje, gravitaciona sila Zemlje na njega je slabija i ubrzava ga, što dovodi do skraćenja perioda oko kojeg se Mesec kreće."
-      },
-      {
-        "subtitle": "",
-        "text": "Mesečeve mene su dugotrajni ciklusi koji traju nekoliko godina, pa čak i vekova. Važni su za razumevanje promena u Zemljinoj klimi i životnoj sredini, kao i za praćenje razvojnih ciklusa biljaka i životinja."
-      },
-      {
-        "subtitle": "MESEČEVE MENE ZA 2026. I 2027. GODINU:",
-        "text": "Ovako izgleda satnica za Beograd, koja važi za Srbiju i ceo naš region u 2026. i 2027. godini. Tako da ukoliko živite u Srbiji, Bosni, Hrvatskoj, Makedoniji važi upravo ova tabela."
+        "subtitle": "Mesečeve mene za 2026. i 2027. godinu",
+        "text": "U nastavku možete pogledati datume i tačno vreme Mesečevih mena za 2026. i 2027. godinu. Prikazana satnica odnosi se na Beograd i lokalno vreme u Srbiji, a odgovara i vremenskoj zoni većeg dela regiona."
       },
       {
         "component": "MoonPhasesList"
