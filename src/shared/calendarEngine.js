@@ -29,7 +29,7 @@ export function buildPostLookup(year, easterDay, petrovPostStartDate) {
   const petrovPostStartTs = toMidnightTs(new Date(petrovPostStartDate));
   const petrovPostEndTs = toTs(year, 6, 11);
   const gospojinskiPostStartTs = toTs(year, 7, 14);
-  const gospojinskiPostEndTs = toTs(year, 7, 28);
+  const gospojinskiPostEndTs = toTs(year, 7, 27); // 28. avgust (Velika Gospojina) nije posni dan, osim srede/petka
 
   const easterTs = toTs(
     easterDay.getFullYear(),

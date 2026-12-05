@@ -12,10 +12,12 @@ import ShareButton from "../share/ShareButton";
 // Hero slika je samo za praznike; na ostalim stranicama je SEO slika koja app-u ne treba.
 // Prva reklama ide posle prvog pasusa, druga na kraju clanka.
 // getSharePayload(article, cyr): ako je zadat, ispod uvoda se prikazuje dugme "Podeli".
+// intro: opciona kartica izmedju uvoda i teksta clanka.
 export default function ArticleScreen({
   article,
   showHero = false,
   getSharePayload = null,
+  intro = null,
   children,
 }) {
   const { cyr } = useScriptContext();
@@ -56,6 +58,7 @@ export default function ArticleScreen({
             <ShareButton getPayload={() => getSharePayload(article, cyr)} />
           )}
         </div>
+        {intro && <div className="app-article__intro">{intro}</div>}
         <ArticleBody
           body={article.body}
           afterFirst={<AppAd slot={AD_IN_TEXT} />}

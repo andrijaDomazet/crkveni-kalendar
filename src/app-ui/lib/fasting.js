@@ -1,4 +1,10 @@
 import { daysBetween } from "./dates";
+import { CALENDAR_YEARS } from "./content";
+import {
+  buildPostLookup,
+  getEasterDay,
+  getPetrovPostStart,
+} from "../../shared/calendarEngine";
 
 // Opisuje stanje posta za dati dan na osnovu postLookup iz CalendarProvider-a.
 // Vraca { state: "period" | "weekday" | "none", name, end, next, count }.
@@ -31,6 +37,31 @@ function buildPeriods(year, lookup) {
       end: new Date(ts(year + 1, 0, 6)),
     },
   ];
+}
+
+function lookupForYear(year) {
+  const easterDay = getEasterDay(year);
+  return buildPostLookup(year, easterDay, getPetrovPostStart(easterDay));
+}
+
+// Cetiri velika posta redom od zadatog dana: prvi je onaj koji traje ili sledeci počinje.
+// Ide preko granice godine (npr. u decembru: Božićni, pa Vaskršnji sledece godine...).
+export function getUpcomingFasts(today, count = 4) {
+  const year = today.getFullYear();
+  const years = [year, year + 1].filter((y) => CALENDAR_YEARS.includes(y));
+  const seen = new Set();
+
+  return years
+    .flatMap((y) => buildPeriods(y, lookupForYear(y)))
+    .filter((p) => {
+      const key = p.start.getTime();
+      if (seen.has(key)) return false; // Božićni post je u obe godine
+      seen.add(key);
+      return daysBetween(today, p.end) >= 0;
+    })
+    .sort((a, b) => a.start - b.start)
+    .slice(0, count)
+    .map((p) => ({ ...p, active: daysBetween(p.start, today) >= 0 }));
 }
 
 export function getFastingInfo(today, lookup, isFastingWeekday) {

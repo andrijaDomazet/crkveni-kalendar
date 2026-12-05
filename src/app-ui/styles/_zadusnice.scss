@@ -66,6 +66,31 @@
   }
 }
 
+// Kartica odmah ispod uvoda clanka (npr. veliki postovi).
+.app-article__intro {
+  padding: 8px 16px 4px;
+}
+
+// Ista kartica unutar teksta clanka: ponisti stilove teksta (nabrajanje, razmaci).
+.app-prose .app-zad {
+  margin: 16px 0;
+  line-height: 1.4;
+
+  .app-week__head h3 {
+    margin: 0;
+  }
+
+  .app-zad__later {
+    margin: 0;
+    padding: 0 16px 8px;
+    list-style: none;
+  }
+
+  .app-zad__later li {
+    margin: 0;
+  }
+}
+
 // Oznaka krsne slave.
 .app-slava {
   display: inline-block;
