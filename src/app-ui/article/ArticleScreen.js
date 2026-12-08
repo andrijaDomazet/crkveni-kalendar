@@ -11,16 +11,21 @@ import ShareButton from "../share/ShareButton";
 // Prikaz jednog clanka (ili molitve): naslov, uvod, telo, dodatni sadrzaj ispod.
 // Hero slika je samo za praznike; na ostalim stranicama je SEO slika koja app-u ne treba.
 // Prva reklama ide posle prvog pasusa, druga na kraju clanka.
-// getSharePayload(article, cyr): ako je zadat, ispod uvoda se prikazuje dugme "Podeli".
+// getSharePayload(article, cyr): ako je zadat, prikazuje se dugme "Podeli".
+// shareAt: "head" (ispod uvoda) ili "end" (posle teksta, da ne ometa citanje, npr. molitve).
 // intro: opciona kartica izmedju uvoda i teksta clanka.
 export default function ArticleScreen({
   article,
   showHero = false,
   getSharePayload = null,
+  shareAt = "head",
   intro = null,
   children,
 }) {
   const { cyr } = useScriptContext();
+  const shareButton = getSharePayload ? (
+    <ShareButton getPayload={() => getSharePayload(article, cyr)} />
+  ) : null;
 
   if (!article) {
     return (
@@ -54,15 +59,16 @@ export default function ArticleScreen({
           {date && <span className="app-article__date">{cyr(date)}</span>}
           <h1>{cyr(displayTitle(article))}</h1>
           {article.lead && <p className="app-article__lead">{cyr(article.lead)}</p>}
-          {getSharePayload && (
-            <ShareButton getPayload={() => getSharePayload(article, cyr)} />
-          )}
+          {shareButton && shareAt === "head" && shareButton}
         </div>
         {intro && <div className="app-article__intro">{intro}</div>}
         <ArticleBody
           body={article.body}
           afterFirst={<AppAd slot={AD_IN_TEXT} />}
         />
+        {shareButton && shareAt === "end" && (
+          <div className="app-article__share">{shareButton}</div>
+        )}
       </article>
       {children}
       <AppAd slot={AD_ARTICLE_END} />

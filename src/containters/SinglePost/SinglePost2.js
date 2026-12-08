@@ -59,10 +59,6 @@ export default function SinglePost2() {
         <main className="mainContent">
           <article className="mainContent-wrapper">
             <h1 className="mainContent-title">{cyr(`${setTitle(newsPost)}`)}</h1>
-            <WebShare
-              className="mainContent-share"
-              payload={pageSharePayload(setTitle(newsPost), pathname, cyr)}
-            />
             <div className="mainContent-img">
               <img src={`${newsPost.pics[0]}`} alt="" />
               <div className="mainContent-img_source">
@@ -74,6 +70,10 @@ export default function SinglePost2() {
                 <MolitvaLazy molitva={newsPost} />
               </Suspense>
             </div>
+            <WebShare
+              className="molitva-share"
+              payload={pageSharePayload(setTitle(newsPost), pathname, cyr)}
+            />
           </article>
           <div className="banner-wrapper fix-size-horizontal">
             <AdManagerSlot slotNumber={"div-gpt-ad-1750409157804-0"} />

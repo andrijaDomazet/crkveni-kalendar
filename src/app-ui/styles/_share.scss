@@ -35,6 +35,13 @@
   margin-top: 14px;
 }
 
+// Dugme posle teksta clanka (molitve): po sredini, uz razmak od "Amin".
+.app-article__share {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 20px;
+}
+
 .app-article__head .app-share {
   align-self: flex-start;
   margin-top: 4px;

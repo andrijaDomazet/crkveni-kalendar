@@ -67,7 +67,8 @@
 
 // Polozaj na pojedinim mestima.
 .today-share,
-.dan-card__share {
+.dan-card__share,
+.molitva-share {
   justify-content: center;
   margin-top: 16px;
 
@@ -78,6 +79,11 @@
 
 .dan-card__share {
   margin-top: 24px;
+}
+
+// Posle teksta molitve, da ne ometa citanje.
+.molitva-share {
+  margin: 24px 0 8px;
 }
 
 // Uzak okvir "Danas" na naslovnoj: natpis iznad, sve ikonice u jednom redu.
