@@ -41,7 +41,7 @@ export default function ArticleWidget(props) {
 
   if (size === "large") {
     const lead = cyr(`${data.lead_2 || data.lead || ""}`);
-    const date = formatArticleDate(data.time2);
+    const date = formatArticleDate(data.modified || data.time2);
     return (
       <div className="articleWidget-wrap">
         <a target="_blank" className="wBox large" href={data.testUrl}>
