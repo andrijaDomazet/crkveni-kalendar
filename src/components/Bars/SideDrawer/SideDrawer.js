@@ -39,9 +39,16 @@ export default function SideDrawer(props) {
           {options.slice(1).map((option, index) => {
             return (
               <li key={index}>
-                <NavLink to={option.route} exact="true" className="top-link2">
-                  {cyr(`${option.title}`)}
-                </NavLink>
+                {option.isGroup ? (
+                  // Dodir na naslov grupe ne zatvara meni, stavke su ispod.
+                  <span className="top-link2" onClick={(e) => e.stopPropagation()}>
+                    {cyr(`${option.title}`)}
+                  </span>
+                ) : (
+                  <NavLink to={option.route} exact="true" className="top-link2">
+                    {cyr(`${option.title}`)}
+                  </NavLink>
+                )}
                 {items_list(option.item_list)}
               </li>
             );

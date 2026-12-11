@@ -240,7 +240,9 @@ export const options = [
   //5
   {
     title: "Ostalo",
-    route: "/vesti/ostalo/",
+    // Samo naslov grupe u meniju, nema svoju stranicu (route je kljuc padajuceg menija).
+    route: "ostalo",
+    isGroup: true,
     icon: "/img/krst__logo.png",
     item_list: [
       {
