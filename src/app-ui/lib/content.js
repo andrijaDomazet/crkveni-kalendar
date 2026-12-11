@@ -10,6 +10,12 @@ export const getPageArticle = (slug) =>
 export const getPraznici = () =>
   news.filter((item) => item.type === "praznik" && item.published !== false);
 
+// Clanci o praznicima sa stalnim datumom: month je 0-11, day 1-31.
+export const getPrazniciOnDate = (month, day) =>
+  getPraznici().filter(
+    (item) => item.holidayDate?.[0] === month && item.holidayDate?.[1] === day,
+  );
+
 export const getPraznik = (slug) =>
   getPraznici().find((item) => urlTitle2(item.title) === slug);
 

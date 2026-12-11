@@ -1,0 +1,40 @@
+// Ekran jednog dana (otvara se dodirom na dan u kalendaru). Koristi izgled kartice "Danas".
+.app-dayscreen__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+
+  .app-slava {
+    margin: 0;
+  }
+}
+
+.app-chip--red {
+  color: var(--app-red);
+  border-color: currentColor;
+}
+
+.app-dayscreen__small {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--app-muted);
+  text-align: center;
+}
+
+// Prethodni i sledeci dan.
+.app-dayscreen__nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 16px 12px;
+
+  a {
+    padding: 10px 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--app-strong);
+    text-decoration: none;
+  }
+}

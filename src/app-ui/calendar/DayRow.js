@@ -1,10 +1,13 @@
 "use client";
 import { Fragment } from "react";
+import Link from "next/link";
 import { useScriptContext } from "../../shared/ScriptProvider";
+import { dayParam } from "../../shared/dayInfo";
+import { ChevronRightIcon } from "../icons/AppIcons";
 import { isBlackDay, isRedLetter } from "../../shared/calendarEngine";
 import { getMoonPhaseForDate } from "../../shared/moonPhaseLookup";
 import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
-import { WEEKDAYS_SHORT, splitTitles } from "../lib/dates";
+import { MONTHS_GEN, WEEKDAYS_SHORT, splitTitles } from "../lib/dates";
 import SlavaBadge from "./SlavaBadge";
 
 const extraClass = (item) =>
@@ -15,13 +18,16 @@ const extraClass = (item) =>
       : "";
 
 // Jedan dan u listi: datum, praznik(i), oznaka posta i faza Meseca.
-// markSunday: nedelja dobija blagu pozadinu (koristi se u kalendaru meseca).
+// Ceo red je dodirljiv i otvara ekran dana sa svim nazivima.
+// markSunday: nedelja dobija bold oznaku (koristi se u kalendaru meseca).
+// returnTo: adresa na koju se vracamo sa ekrana dana (kalendar tada ostaje na istom mesecu i danu).
 export default function DayRow({
   date,
   item,
   isToday = false,
   isFocus = false,
   markSunday = false,
+  returnTo = null,
 }) {
   const { cyr } = useScriptContext();
   const { main, others } = splitTitles(item?.title);
@@ -65,7 +71,14 @@ export default function DayRow({
       <div className="app-week__flags">
         {moon && <MoonPhaseIcon phase={moon} size={16} color="currentColor" />}
         {item?.post === "post" && <span className="app-chip">{cyr("Post")}</span>}
+        <ChevronRightIcon className="app-icon app-icon--sm app-week__chev" />
       </div>
+      <Link
+        href={`/app/dan/${dayParam(date)}/`}
+        className="app-week__hit"
+        onClick={() => returnTo && window.history.replaceState(null, "", returnTo)}
+        aria-label={cyr(`${main}, ${date.getDate()}. ${MONTHS_GEN[date.getMonth()]}`)}
+      />
     </li>
   );
 }

@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { useRouteContext } from "../../shared/RouteProvider";
 import { useCalendarContext } from "../../shared/CalendarProvider";
+import { monthSerb } from "../../components/Calendar/calendar-data/calendar-data";
 import { splitIntoWeeks } from "../lib/dates";
 import DayRow from "./DayRow";
 
@@ -40,6 +41,7 @@ export default function MonthList({ focusDay = null }) {
               isToday={!!currentDate && sameDay(item.date, currentDate)}
               isFocus={item.date.getDate() === focusDay}
               markSunday
+              returnTo={`/app/kalendar/?g=${item.date.getFullYear()}&m=${monthSerb[item.date.getMonth()]}&d=${item.date.getDate()}`}
             />
           ))}
         </ul>

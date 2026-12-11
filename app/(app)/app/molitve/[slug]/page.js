@@ -1,5 +1,6 @@
 import PrayerScreen from "../../../../../src/app-ui/screens/PrayerScreen";
-import { getPrayers, slugOf } from "../../../../../src/app-ui/lib/content";
+import { notFound } from "next/navigation";
+import { getPrayer, getPrayers, slugOf } from "../../../../../src/app-ui/lib/content";
 
 export const metadata = { title: "Molitva | Crkveni kalendar" };
 
@@ -9,5 +10,6 @@ export function generateStaticParams() {
 
 export default async function AppPrayerPage({ params }) {
   const { slug } = await params;
+  if (!getPrayer(slug)) notFound();
   return <PrayerScreen slug={slug} />;
 }

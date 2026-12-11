@@ -1,5 +1,6 @@
 import PraznikScreen from "../../../../../src/app-ui/screens/PraznikScreen";
-import { getPraznici, slugOf } from "../../../../../src/app-ui/lib/content";
+import { notFound } from "next/navigation";
+import { getPraznik, getPraznici, slugOf } from "../../../../../src/app-ui/lib/content";
 
 export const metadata = { title: "Praznik | Crkveni kalendar" };
 
@@ -9,5 +10,6 @@ export function generateStaticParams() {
 
 export default async function AppHolidayPage({ params }) {
   const { slug } = await params;
+  if (!getPraznik(slug)) notFound();
   return <PraznikScreen slug={slug} />;
 }
