@@ -8,6 +8,7 @@ import {
 import { getPraznici, getPrayers, slugOf } from "../lib/content";
 import { getUpcomingZadusnice } from "../lib/zadusnice";
 import { addDays, daysBetween } from "../lib/dates";
+import { dayParam, parseDayParam } from "../../shared/dayInfo";
 import { normalizeText } from "./normalize";
 
 // Praznici koji zavise od Vaskrsa (pomeraj u danima).
@@ -20,8 +21,15 @@ const MOVABLE = [
   [49, "Trojice (Duhovi)"],
 ];
 
-const dayHref = (year, month, day) =>
-  `/app/kalendar/?g=${year}&m=${monthSerb[month]}&d=${day}`;
+// Rezultat vodi na ekran dana, gde su svi nazivi u celini (u listi kalendara su skraceni).
+// Za godinu koju kalendar ne pokriva ostaje link na kalendar.
+const dayHref = (year, month, day) => {
+  const date = new Date(year, month, day);
+  const param = dayParam(date);
+  return parseDayParam(param)
+    ? `/app/dan/${param}/`
+    : `/app/kalendar/?g=${year}&m=${monthSerb[month]}&d=${day}`;
+};
 
 const entry = (type, title, href, month, day) => ({
   type,

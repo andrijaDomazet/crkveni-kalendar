@@ -231,14 +231,18 @@
   }
 }
 
+// Najvise dva reda ukupno (glavni naziv + ostali), ostalo se skraceno tackicama:
+// ceo dan se vidi dodirom na red.
 .app-week__text {
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .app-week__main {
+  display: block;
   font-size: 0.9rem;
   line-height: 1.3;
 }
@@ -248,11 +252,6 @@
   align-items: center;
   gap: 8px;
   color: var(--app-ornament);
-}
-
-.app-week__chev {
-  color: var(--app-muted);
-  opacity: 0.6;
 }
 
 // Providni sloj preko celog reda: dodir otvara ekran dana.
@@ -279,6 +278,7 @@
 }
 
 .app-week__extra {
+  display: block;
   font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.3;
@@ -319,10 +319,7 @@
   font-size: 0.76rem;
   line-height: 1.3;
   color: var(--app-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
 }
 
 .app-skeleton {

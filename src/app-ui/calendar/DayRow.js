@@ -3,7 +3,6 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { useScriptContext } from "../../shared/ScriptProvider";
 import { dayParam } from "../../shared/dayInfo";
-import { ChevronRightIcon } from "../icons/AppIcons";
 import { isBlackDay, isRedLetter } from "../../shared/calendarEngine";
 import { getMoonPhaseForDate } from "../../shared/moonPhaseLookup";
 import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
@@ -71,7 +70,6 @@ export default function DayRow({
       <div className="app-week__flags">
         {moon && <MoonPhaseIcon phase={moon} size={16} color="currentColor" />}
         {item?.post === "post" && <span className="app-chip">{cyr("Post")}</span>}
-        <ChevronRightIcon className="app-icon app-icon--sm app-week__chev" />
       </div>
       <Link
         href={`/app/dan/${dayParam(date)}/`}
