@@ -141,6 +141,13 @@ export const ShareIcon = make(
 
 export const CheckIcon = make(<path d="m5 12.5 4.5 4.5L19 7.5" />);
 
+export const BellIcon = make(
+  <>
+    <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" />
+    <path d="M10 21h4" />
+  </>,
+);
+
 export const SearchIcon = make(
   <>
     <circle cx="11" cy="11" r="7" />

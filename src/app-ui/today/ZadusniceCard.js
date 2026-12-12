@@ -6,6 +6,8 @@ import { monthSerb } from "../../components/Calendar/calendar-data/calendar-data
 import { ChevronRightIcon } from "../icons/AppIcons";
 import { WEEKDAYS, daysBetween } from "../lib/dates";
 import { getUpcomingZadusnice } from "../lib/zadusnice";
+import FollowButton from "../follow/FollowButton";
+import { ZADUSNICE_ITEM } from "../follow/items";
 import CountDown from "./CountDown";
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -51,6 +53,10 @@ export default function ZadusniceCard({ showMore = true }) {
           </li>
         ))}
       </ul>
+
+      <div className="app-zad__follow">
+        <FollowButton item={ZADUSNICE_ITEM} />
+      </div>
     </article>
   );
 }

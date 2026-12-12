@@ -1,0 +1,40 @@
+// Pracenje praznika: dugme "Prati" i redovi uz "Podeli".
+.app-follow.is-on {
+  border-color: var(--app-brand);
+  background: var(--app-brand);
+  color: var(--app-on-brand);
+
+  &:active {
+    background: var(--app-brand);
+  }
+}
+
+// "Podeli" i "Prati" jedno pored drugog.
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+
+  .app-share {
+    margin-top: 0;
+  }
+}
+
+.app-article__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+
+  .app-share {
+    margin-top: 0;
+  }
+}
+
+.app-zad__follow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 16px 16px;
+}

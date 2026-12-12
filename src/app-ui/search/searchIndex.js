@@ -2,24 +2,14 @@ import news from "../../components/Calendar/calendar-data/all__news4.json";
 import slave from "../../components/Calendar/calendar-data/slave.json";
 import {
   idsMonths,
-  manualDateEaster,
   monthSerb,
 } from "../../components/Calendar/calendar-data/calendar-data";
 import { getPraznici, getPrayers, slugOf } from "../lib/content";
 import { getUpcomingZadusnice } from "../lib/zadusnice";
 import { addDays, daysBetween } from "../lib/dates";
+import { MOVABLE, easterOf } from "../lib/movable";
 import { dayParam, parseDayParam } from "../../shared/dayInfo";
 import { normalizeText } from "./normalize";
-
-// Praznici koji zavise od Vaskrsa (pomeraj u danima).
-const MOVABLE = [
-  [-8, "Lazareva subota (Vrbica)"],
-  [-7, "Cveti"],
-  [-2, "Veliki petak"],
-  [0, "Vaskrs (Uskrs)"],
-  [39, "Spasovdan (Vaznesenje Gospodnje)"],
-  [49, "Trojice (Duhovi)"],
-];
 
 // Rezultat vodi na ekran dana, gde su svi nazivi u celini (u listi kalendara su skraceni).
 // Za godinu koju kalendar ne pokriva ostaje link na kalendar.
@@ -48,13 +38,6 @@ const upcomingYear = (today, month, day) => {
 
 const upcomingHref = (today, month, day) =>
   dayHref(upcomingYear(today, month, day), month, day);
-
-function easterOf(year) {
-  const value = manualDateEaster[year - 2020];
-  if (!value) return null;
-  const [month, day] = value.split("-").map(Number);
-  return new Date(year, month - 1, day);
-}
 
 // Pokretni praznici: ovogodisnji datum, a ako je prosao, sledeci.
 function movableEntries(today) {

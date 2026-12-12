@@ -1,6 +1,7 @@
 "use client";
 import { useRouteContext } from "../../shared/RouteProvider";
 import TodayCard from "./TodayCard";
+import MyHolidaysCard from "../follow/MyHolidaysCard";
 import FastingCard from "./FastingCard";
 import UpcomingCard from "./UpcomingCard";
 import ZadusniceCard from "./ZadusniceCard";
@@ -22,6 +23,7 @@ export default function TodayScreen() {
   return (
     <div className="app-screen">
       <TodayCard />
+      <MyHolidaysCard />
       <FastingCard />
       <UpcomingCard />
       <ZadusniceCard />
