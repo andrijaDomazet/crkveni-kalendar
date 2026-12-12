@@ -1,3 +1,5 @@
+import { upgradeItem } from "./items";
+
 // Cuvanje pracenih praznika u localStorage (samo na ovom telefonu).
 // Ako je storage nedostupan, lista zivi u memoriji dok se aplikacija ne zatvori.
 const KEY = "ck-following";
@@ -36,9 +38,15 @@ export function subscribe(callback) {
   };
 }
 
+// Sacuvana lista, sa starim zapisima prevedenim na praznik po imenu.
+export function readItems(raw) {
+  const items = parseItems(raw).map(upgradeItem);
+  return items.filter((item, index) => items.findIndex((other) => other.id === item.id) === index);
+}
+
 // Dodaje stavku ili je uklanja ako je vec prati.
 export function toggleItem(item) {
-  const list = parseItems(getRaw());
+  const list = readItems(getRaw());
   const next = list.some((entry) => entry.id === item.id)
     ? list.filter((entry) => entry.id !== item.id)
     : [...list, item];

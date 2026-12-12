@@ -7,14 +7,15 @@ import ArticleBody from "./ArticleBody";
 import { displayTitle } from "../lib/content";
 import { IMAGE_WIDTH, sizedImage } from "../lib/images";
 import FollowButton from "../follow/FollowButton";
+import { singleChoice } from "../follow/items";
 import ShareButton from "../share/ShareButton";
 
 // Prikaz jednog clanka (ili molitve): naslov, uvod, telo, dodatni sadrzaj ispod.
 // Hero slika je samo za praznike; na ostalim stranicama je SEO slika koja app-u ne treba.
 // Prva reklama ide posle prvog pasusa, druga na kraju clanka.
-// getSharePayload(article, cyr): ako je zadat, prikazuje se dugme "Podeli".
+// getSharePayload(article, cyr): ako je zadat, prikazuje se dugme "Podelite".
 // shareAt: "head" (ispod uvoda) ili "end" (posle teksta, da ne ometa citanje, npr. molitve).
-// followItem: ako je zadat, uz "Podeli" stoji dugme "Prati" (vidi follow/items.js).
+// followItem: ako je zadat, uz "Podelite" stoji dugme "Pratite" (vidi follow/items.js).
 // intro: opciona kartica izmedju uvoda i teksta clanka.
 export default function ArticleScreen({
   article,
@@ -65,7 +66,7 @@ export default function ArticleScreen({
           {shareAt === "head" && (shareButton || followItem) && (
             <div className="app-article__actions">
               {shareButton}
-              {followItem && <FollowButton item={followItem} />}
+              {followItem && <FollowButton choices={singleChoice(followItem)} />}
             </div>
           )}
         </div>

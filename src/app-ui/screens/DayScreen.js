@@ -7,7 +7,7 @@ import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
 import SlavaBadge from "../calendar/SlavaBadge";
 import { CrossIcon } from "../icons/AppIcons";
 import FollowButton from "../follow/FollowButton";
-import { dayItem } from "../follow/items";
+import { dayChoices } from "../follow/items";
 import ShareButton from "../share/ShareButton";
 import LinkList from "./LinkList";
 
@@ -75,7 +75,7 @@ export default function DayScreen({ day, ymd, articles, prev, next, sharePath })
               pageSharePayload(`${headline.big}, ${day.dayMonth} ${date.getFullYear()}.`, sharePath, cyr)
             }
           />
-          <FollowButton item={dayItem(date, headline.big)} />
+          <FollowButton choices={dayChoices(date)} />
         </div>
       </article>
 

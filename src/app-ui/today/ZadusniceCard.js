@@ -7,7 +7,7 @@ import { ChevronRightIcon } from "../icons/AppIcons";
 import { WEEKDAYS, daysBetween } from "../lib/dates";
 import { getUpcomingZadusnice } from "../lib/zadusnice";
 import FollowButton from "../follow/FollowButton";
-import { ZADUSNICE_ITEM } from "../follow/items";
+import { ZADUSNICE_ITEM, singleChoice } from "../follow/items";
 import CountDown from "./CountDown";
 
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -55,7 +55,7 @@ export default function ZadusniceCard({ showMore = true }) {
       </ul>
 
       <div className="app-zad__follow">
-        <FollowButton item={ZADUSNICE_ITEM} />
+        <FollowButton choices={singleChoice(ZADUSNICE_ITEM)} />
       </div>
     </article>
   );

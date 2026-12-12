@@ -77,7 +77,7 @@ export default function StickyAd() {
         <button
           type="button"
           className="app-sticky__close"
-          aria-label={cyr("Zatvori reklamu")}
+          aria-label={cyr("Zatvorite reklamu")}
           onClick={dismiss}
         >
           <CloseIcon className="app-icon app-icon--sm" />

@@ -1,4 +1,4 @@
-// Pracenje praznika: dugme "Prati" i redovi uz "Podeli".
+// Pracenje praznika: dugme "Pratite", zvezdica i izbor praznika.
 .app-follow.is-on {
   border-color: var(--app-brand);
   background: var(--app-brand);
@@ -9,7 +9,13 @@
   }
 }
 
-// "Podeli" i "Prati" jedno pored drugog.
+// Prazna dok se ne prati, zlatna i puna kad se prati.
+.app-star.is-on {
+  fill: var(--app-ornament);
+  stroke: var(--app-ornament);
+}
+
+// "Podelite" i "Pratite" jedno pored drugog.
 .app-actions {
   display: flex;
   flex-wrap: wrap;
@@ -37,4 +43,85 @@
   display: flex;
   justify-content: center;
   padding: 4px 16px 16px;
+}
+
+// Panel sa dna, preko donje navigacije.
+.app-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(30, 15, 15, 0.45);
+}
+
+.app-sheet__panel {
+  width: min(100%, var(--app-max-w));
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 18px 18px 0 0;
+  background: var(--app-card);
+  color: var(--app-fg);
+  text-align: center;
+  animation: app-enter 0.2s ease-out both;
+
+  &:focus {
+    outline: none;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-family: var(--app-font-display);
+    font-size: 1.05rem;
+  }
+}
+
+.app-sheet__list {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+
+  li + li {
+    border-top: 1px solid var(--app-line);
+  }
+}
+
+.app-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  .app-icon {
+    flex: none;
+  }
+
+  &.is-on {
+    font-weight: 700;
+  }
+
+  &:active {
+    background: var(--app-tint);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-active);
+    outline-offset: -2px;
+  }
+}
+
+.app-sheet__done {
+  justify-content: center;
+  min-width: 140px;
 }

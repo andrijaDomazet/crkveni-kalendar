@@ -3,7 +3,7 @@ import { useScriptContext } from "../../shared/ScriptProvider";
 import { useShare } from "../../shared/share/useShare";
 import "./WebShare.scss";
 
-// "Podeli" na sajtu. Na telefonu jedno dugme (meni telefona za deljenje),
+// "Podelite" na sajtu. Na telefonu jedno dugme (meni telefona za deljenje),
 // na racunaru red ikonica: Facebook, WhatsApp, Viber i kopiranje linka.
 // Koja verzija se vidi odlucuje CSS (vrsta pokazivaca), pa nema treptanja pri ucitavanju.
 // payload: { title, text, url } iz shared/share/payloads.
@@ -27,11 +27,11 @@ export default function WebShare({ payload, className = "" }) {
     <div className={`web-share ${className}`.trim()}>
       <button type="button" className="web-share__native" onClick={() => share(payload)}>
         <i className={copied ? "fa-solid fa-check" : "fa-solid fa-share-nodes"} aria-hidden="true" />
-        <span aria-live="polite">{cyr(copied ? "Kopirano" : "Podeli")}</span>
+        <span aria-live="polite">{cyr(copied ? "Kopirano" : "Podelite")}</span>
       </button>
 
       <div className="web-share__icons">
-        <span className="web-share__label">{cyr("Podeli:")}</span>
+        <span className="web-share__label">{cyr("Podelite:")}</span>
         {targets.map((target) => (
           <a
             key={target.label}
@@ -39,7 +39,7 @@ export default function WebShare({ payload, className = "" }) {
             target="_blank"
             rel="noopener noreferrer"
             className="web-share__icon"
-            aria-label={cyr(`Podeli preko: ${target.label}`)}
+            aria-label={cyr(`Podelite preko: ${target.label}`)}
             title={target.label}
           >
             <i className={target.icon} aria-hidden="true" />
@@ -49,8 +49,8 @@ export default function WebShare({ payload, className = "" }) {
           type="button"
           className="web-share__icon"
           onClick={() => copy(payload.url)}
-          aria-label={cyr("Kopiraj link")}
-          title={cyr("Kopiraj link")}
+          aria-label={cyr("Kopirajte link")}
+          title={cyr("Kopirajte link")}
         >
           <i className={copied ? "fa-solid fa-check" : "fa-solid fa-link"} aria-hidden="true" />
         </button>

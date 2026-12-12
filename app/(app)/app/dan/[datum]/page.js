@@ -25,7 +25,7 @@ export default async function AppDayPage({ params }) {
   const { date: _date, ...day } = getDayInfo(date);
   const articles = getPrazniciOnDate(date.getMonth(), date.getDate()).map((praznik) => ({
     href: `/app/praznici/${slugOf(praznik.title)}/`,
-    title: `Pročitaj više: ${praznik.title}`,
+    title: `Pročitajte više: ${praznik.title}`,
   }));
 
   return (

@@ -83,7 +83,7 @@ export default function KalendarScreen() {
             type="button"
             className="app-month-nav__title"
             aria-expanded={pickerOpen}
-            aria-label={cyr("Izaberi mesec i godinu")}
+            aria-label={cyr("Izaberite mesec i godinu")}
             onClick={() => setPickerOpen((open) => !open)}
           >
             <span className="app-month-nav__month">
