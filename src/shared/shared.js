@@ -68,7 +68,7 @@ export const options = [
     social: {
       title: "Crkveni kalendar 2027 | Црквени календар 2027",
       lead: "Crkveni pravoslavni kalendar 2027 | Svi praznici, slave i posti u godini na jednom mestu",
-      pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+      pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
     },
   },
   //1
@@ -78,12 +78,12 @@ export const options = [
     social: {
       title: "Crkveni kalendar",
       lead: "Crkveni pravoslavni kalendar | Svi praznici, slave i posti u godini na jednom mestu",
-      pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+      pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
     },
     social2: {
       title: "Crkveni kalendar",
       lead: " | Svi praznici, slave i posti u godini na jednom mestu",
-      pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+      pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
     },
     item_list: [
       {
@@ -92,7 +92,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -101,7 +101,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -110,7 +110,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -119,7 +119,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -128,7 +128,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -137,7 +137,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -146,7 +146,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -155,7 +155,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -164,7 +164,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -173,7 +173,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -182,7 +182,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -191,7 +191,7 @@ export const options = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
     ],
@@ -252,7 +252,7 @@ export const options = [
         social: {
           title: "Praznici | crkveni-kalendar.net",
           lead: "Pregled velikih pravoslavnih praznika, njihovog porekla i narodnih običaja",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -262,7 +262,7 @@ export const options = [
         social: {
           title: "Molitvenik | crkveni-kalendar.net",
           lead: "Svi praznici, slave i posti u godini na jednom mestu",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -272,7 +272,7 @@ export const options = [
         social: {
           title: "Hrišćanski post | crkveni-kalendar.net",
           lead: "Šta je hrišćanski post u pravoslavlju? Objašnjenje smisla posta, pravila, posnih dana i trapavih sedmica",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -282,7 +282,7 @@ export const options = [
         social: {
           title: "Imenoslov | crkveni-kalendar.net",
           lead: "Svi praznici, slave i posti u godini na jednom mestu",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
 
@@ -293,14 +293,14 @@ export const options = [
       //   social: {
       //     title: "Ostalo | crkveni-kalendar.net",
       //     lead: "Ostale vesti | crkveni-kalendar.net",
-      //     pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+      //     pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
       //   },
       // },
     ],
     social: {
       title: "Ostalo - Crkveni-kalendar.net",
       lead: "Ostale vesti - Crkveni-kalendar.net",
-      pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+      pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
     },
   },
   // { route: "/molitve", title: "Molitve" },

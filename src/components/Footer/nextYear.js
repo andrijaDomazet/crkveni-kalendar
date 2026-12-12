@@ -7,7 +7,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -16,7 +16,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -25,7 +25,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -34,7 +34,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -43,7 +43,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -52,7 +52,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -61,7 +61,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -70,7 +70,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -79,7 +79,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -88,7 +88,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -97,7 +97,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
       {
@@ -106,7 +106,7 @@ export const nextYear = [
         social: {
           title: "Običaji i tradicija",
           lead: "Najnovije vesti - Običaji i tradicija",
-          pics: "https://res.cloudinary.com/dvi29tcsc/image/upload/v1753779373/crkveniKalendar/fallBack_qgg5vz.jpg",
+          pics: "https://media.crkveni-kalendar.net/images/rezervna.webp",
         },
       },
     ],
