@@ -24,11 +24,33 @@
   text-align: center;
 }
 
-// Prethodni i sledeci dan.
+// "U kalendaru" iznad kartice dana, desno: blize kartici nego zaglavlju.
+.app-dayscreen__tocal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 40px;
+  margin: -8px 4px -14px auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--app-strong);
+  text-decoration: none;
+
+  // Mala slova sede ispod sredine reda, pa se ikonice spustaju na njihovu visinu.
+  .app-icon {
+    position: relative;
+    top: 1.5px;
+  }
+}
+
+// Prethodni i sledeci dan. Negativna margina: tekst stoji blizu kartice kao i "U kalendaru",
+// a povrsina za dodir ostaje ista.
 .app-dayscreen__nav {
   display: flex;
   justify-content: space-between;
-  padding: 4px 16px 12px;
+  margin-top: -14px;
+  padding: 0 16px 12px;
 
   a {
     padding: 10px 4px;

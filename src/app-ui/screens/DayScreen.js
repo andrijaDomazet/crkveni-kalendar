@@ -5,7 +5,8 @@ import { getMoonPhaseForDate } from "../../shared/moonPhaseLookup";
 import { pageSharePayload } from "../../shared/share/payloads";
 import MoonPhaseIcon from "../../UI/MoonPhaseIcon/MoonPhaseIcon";
 import SlavaBadge from "../calendar/SlavaBadge";
-import { CrossIcon } from "../icons/AppIcons";
+import { calendarHref } from "../calendar/calendarHref";
+import { CalendarIcon, ChevronRightIcon, CrossIcon } from "../icons/AppIcons";
 import FollowButton from "../follow/FollowButton";
 import { dayChoices } from "../follow/items";
 import ShareButton from "../share/ShareButton";
@@ -30,6 +31,12 @@ export default function DayScreen({ day, ymd, articles, prev, next, sharePath })
 
   return (
     <div className="app-screen">
+      <Link href={calendarHref(date)} className="app-dayscreen__tocal">
+        <CalendarIcon className="app-icon app-icon--sm" />
+        <span>{cyr("U kalendaru")}</span>
+        <ChevronRightIcon className="app-icon app-icon--sm" />
+      </Link>
+
       <article className="app-card app-today app-dayscreen">
         <div className="app-today__dow">{cyr(day.weekday)}</div>
         <div className="app-today__day">{date.getDate()}</div>

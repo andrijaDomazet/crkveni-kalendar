@@ -13,9 +13,9 @@ import ShareButton from "../share/ShareButton";
 // Prikaz jednog clanka (ili molitve): naslov, uvod, telo, dodatni sadrzaj ispod.
 // Hero slika je samo za praznike; na ostalim stranicama je SEO slika koja app-u ne treba.
 // Prva reklama ide posle prvog pasusa, druga na kraju clanka.
-// getSharePayload(article, cyr): ako je zadat, prikazuje se dugme "Podelite".
+// getSharePayload(article, cyr): ako je zadat, prikazuje se dugme "Podeli".
 // shareAt: "head" (ispod uvoda) ili "end" (posle teksta, da ne ometa citanje, npr. molitve).
-// followItem: ako je zadat, uz "Podelite" stoji dugme "Pratite" (vidi follow/items.js).
+// followItem: ako je zadat, uz "Podeli" stoji dugme "Prati" (vidi follow/items.js).
 // intro: opciona kartica izmedju uvoda i teksta clanka.
 export default function ArticleScreen({
   article,

@@ -19,7 +19,7 @@ export default function PraznikHero({ item }) {
         <span className="app-story__when">{cyr(item.when)}</span>
         <h2>{cyr(item.title)}</h2>
         {item.lead && <p>{cyr(item.lead)}</p>}
-        <span className="app-story__more">{cyr("Pročitajte priču ›")}</span>
+        <span className="app-story__more">{cyr("Pročitaj priču ›")}</span>
       </div>
     </Link>
   );

@@ -64,7 +64,7 @@ export default function MonthPicker({ view, today, onSelect }) {
           onSelect({ year: today.getFullYear(), month: today.getMonth() })
         }
       >
-        {cyr("Vratite na danas")}
+        {cyr("Vrati na danas")}
       </button>
     </div>
   );

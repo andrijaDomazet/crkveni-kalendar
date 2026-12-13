@@ -45,6 +45,50 @@
   padding: 4px 16px 16px;
 }
 
+// "Moji praznici" su zbijeniji: "za / 2 / dana" ostaje u tri reda, ali bez razmaka.
+.app-week--follow {
+  .app-week__row {
+    padding-block: 4px;
+  }
+
+  .app-count {
+    gap: 0;
+    line-height: 1.05;
+
+    b {
+      font-size: 1.15rem;
+    }
+
+    small {
+      font-size: 0.65rem;
+    }
+  }
+}
+
+// Otvara ostatak liste "Moji praznici" na pocetnoj.
+.app-week__expand {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid var(--app-line);
+  background: none;
+  color: var(--app-active);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:active {
+    background: var(--app-tint);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-active);
+    outline-offset: -2px;
+  }
+}
+
 // Panel sa dna, preko donje navigacije.
 .app-sheet {
   position: fixed;

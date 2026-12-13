@@ -247,6 +247,18 @@
   line-height: 1.3;
 }
 
+// Red sa dodatkom (Zadusnice i sl.): skracuje se samo naziv, dodatak se uvek vidi ceo.
+.app-week__text.has-extra {
+  display: block;
+
+  .app-week__main {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 .app-week__flags {
   display: flex;
   align-items: center;

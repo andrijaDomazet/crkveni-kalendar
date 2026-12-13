@@ -57,7 +57,7 @@ export default function ArticleWidget(props) {
             <strong>{title}</strong>
             {lead && <p className="hero-lead">{lead}</p>}
             <span className="hero-btn">
-              {cyr(`Pročitajte više`)} <span className="box-arrow">→</span>
+              {cyr(`Pročitaj više`)} <span className="box-arrow">→</span>
             </span>
           </div>
         </a>

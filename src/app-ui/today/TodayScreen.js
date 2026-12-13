@@ -23,8 +23,8 @@ export default function TodayScreen() {
   return (
     <div className="app-screen">
       <TodayCard />
-      <MyHolidaysCard />
       <FastingCard />
+      <MyHolidaysCard />
       <UpcomingCard />
       <ZadusniceCard />
     </div>
