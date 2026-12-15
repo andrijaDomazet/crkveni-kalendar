@@ -7,6 +7,9 @@ export const metadata = {
   },
 };
 
+// Stranice se osvezavaju jednom dnevno, da "Uskoro" u meniju ne zastari.
+export const revalidate = 86400;
+
 export default function WebLayout({ children }) {
   return <WebDocument>{children}</WebDocument>;
 }

@@ -2,6 +2,7 @@ import "../index.scss";
 import "../App.scss";
 import Providers from "./Providers";
 import Bars from "../components/Bars/Bars";
+import { getDrawerData } from "../components/Bars/SideDrawer/drawerFeasts";
 import ScrollToTop from "../UI/ScrollToTop/ScrollToTop";
 import Footer from "../components/Footer/Footer";
 import PreFooter from "../components/Footer/PreFooter";
@@ -40,7 +41,7 @@ export default function WebDocument({ children }) {
       <body suppressHydrationWarning>
         <noscript>You need to enable JavaScript to run this app.</noscript>
         <Providers>
-          <Bars />
+          <Bars drawer={getDrawerData()} />
           <ScrollToTop />
           {children}
           <PreFooter />
