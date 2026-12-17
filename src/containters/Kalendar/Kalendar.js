@@ -35,9 +35,6 @@ export default function Kalendar() {
             <div id="onBid_aftertext-1"></div>
             {/* <AdManagerSlot slotNumber={"div-gpt-ad-1750409157804-0"} /> */}
           </div>
-          {/* <div className="banner-wrapper">
-            <AdManagerSlot slotNumber={"div-gpt-ad-1750409277034-0"} />
-          </div> */}
         </div>
         <div className="kalendar-right">
           <Zadusnice

@@ -122,9 +122,9 @@ export default function KalendarGodina() {
           </div>
         </div>
       </div>
-      <div className="banner-wrapper">
+      {/* <div className="banner-wrapper">
         <AdManagerSlot slotNumber={"div-gpt-ad-1750409277034-0"} />
-      </div>
+      </div> */}
       <Suspense fallback={<div></div>}>
         <WidgetLazy />
       </Suspense>

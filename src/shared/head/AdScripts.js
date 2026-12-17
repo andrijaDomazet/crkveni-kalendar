@@ -55,7 +55,7 @@ export const SERVICES_CONFIG = `
               allowPushExpansion: true,
               sandbox: false
               });
-              googletag.pubads().enableLazyLoad({fetchMarginPercent:200,renderMarginPercent:100,mobileScaling:0.5});
+              googletag.pubads().enableLazyLoad({fetchMarginPercent:160,renderMarginPercent:80,mobileScaling:1});
 
               googletag.enableServices();
 `;
