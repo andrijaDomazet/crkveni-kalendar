@@ -15,14 +15,14 @@ const SLOT_MAPPINGS_AND_DEFINITIONS = `
               var mappingAfterText = googletag.sizeMapping().addSize([21,21],[[1,1],[320,100],[300,250]]).addSize([860,21],[[1,1],[728,90]]).build();
               var mappingSideBar = googletag.sizeMapping().addSize([21,21],[[300,250]]).addSize([860,21],[[300,250],[300,600]]).addSize([1030,21],[[300,600]]).build();
               var mappingSideBar2 = googletag.sizeMapping().addSize([21,21],[[300,250]]).addSize([860,21],[[300,250]]).addSize([1030,21],[[300,250]]).build();
-              var mappingInText = googletag.sizeMapping().addSize([21,21],[[300,250]]).addSize([860,21],[[300,250]]).addSize([1030,21],[[300,250]]).build();
+              var mappingInText = googletag.sizeMapping().addSize([21,21],[[300,250]]).addSize([860,21],[[300,250]]).addSize([1030,21],[[300,250],[600,250]]).build();
               var mappingCalendar = googletag.sizeMapping().addSize([21,21],[320,100]).addSize([1030,21],[]).build();
               var mappingSticky = googletag.sizeMapping().addSize([21,21],[[1,1],[320,100]]).addSize([320,21],[[1,1],[320,100]]).addSize([768,21],[[1,1],[728,90]]).addSize([1023,21],[[1,1],[728,90]]).build();
 
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-afterText-1',[[320,100],[300,250],[728,90]],'div-gpt-ad-1750409157804-0').addService(googletag.pubads()).defineSizeMapping(mappingAfterText);
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-afterText-2',[[320,100],[300,250],[728,90]],'div-gpt-ad-1750409277034-0').addService(googletag.pubads()).defineSizeMapping(mappingAfterText);
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-sb-sticky',[[300,250],[300,600]],'div-gpt-ad-1750411708088-0').addService(googletag.pubads()).defineSizeMapping(mappingSideBar);
-              googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-inText-1',[[300,250],[300,600]],'div-gpt-ad-1750930023966-0').addService(googletag.pubads()).defineSizeMapping(mappingInText);
+              googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-inText-1',[[300,250],[600,250]],'div-gpt-ad-1750930023966-0').addService(googletag.pubads()).defineSizeMapping(mappingInText);
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-bilbord',[[728,90],[320,100],[970,250]],'div-gpt-ad-1761641124263-0').addService(googletag.pubads()).defineSizeMapping(mappingBillboard);
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-sb-2',[[728,90],[320,100],[970,250]],'div-gpt-ad-1763130338013-0').addService(googletag.pubads()).defineSizeMapping(mappingSideBar2);
               googletag.defineSlot('/23098387262/crkveni-kalendar/crkveni-kalendar-infeed',[[728,90],[320,100],[970,250]],'div-gpt-ad-1764593675864-0').addService(googletag.pubads()).defineSizeMapping(mappingBillboard);
@@ -47,8 +47,10 @@ const INTERSTITIAL_DEFINITION = `
 `;
 
 export const SERVICES_CONFIG = `
-              googletag.setConfig({centering: true});
-              googletag.setConfig({ collapseDiv: { collapseBeforeAdFetch: true } });
+              googletag.setConfig({
+                centering: true,
+                collapseDiv: { collapseBeforeAdFetch: true }
+              });
               googletag.pubads().enableAsyncRendering();
               googletag.pubads().setSafeFrameConfig({
               allowOverlayExpansion: true,
